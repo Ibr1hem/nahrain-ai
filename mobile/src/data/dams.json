@@ -1,0 +1,268 @@
+{
+  "metadata": {
+    "title": "Iraq Major Dams Database",
+    "title_ar": "قاعدة بيانات السدود الرئيسية في العراق",
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "data_quality_note": "السعات والمواقع والمعلومات الإنشائية: بيانات حقيقية موثقة من مصادر أكاديمية رسمية. الخزين الحالي ومعدلات التدفق اللحظية: قيم تقديرية / محاكاة وتُحدّث من API لاحقاً.",
+    "sources": [
+      "Abdullah, M., Al-Ansari, N., Laue, J. (2019). Water Resources Projects: Large Storage Dams. Journal of Earth Sciences and Geotechnical Engineering, 9(4), 109-135.",
+      "Fanack Water - Water Infrastructure in Iraq (2023)",
+      "FAO AQUASTAT - Euphrates-Tigris Transboundary Basin (2009)",
+      "Iraqi Ministry of Water Resources statements via Rudaw / INA (2026)",
+      "ESCWA-BGR Inventory of Shared Water Resources in Western Asia"
+    ]
+  },
+  "dams": [
+    {
+      "id": "mosul",
+      "name_ar": "سد الموصل",
+      "name_en": "Mosul Dam",
+      "river": "Tigris",
+      "river_ar": "دجلة",
+      "governorate": "Nineveh",
+      "governorate_ar": "نينوى",
+      "coordinates": { "lat": 36.6306, "lng": 42.8228 },
+      "purpose": ["water_storage", "hydropower", "flood_control", "irrigation"],
+      "total_capacity_bcm": 11.11,
+      "live_storage_bcm": 8.16,
+      "dead_storage_bcm": 2.95,
+      "height_m": 113,
+      "length_m": 3650,
+      "year_completed": 1986,
+      "hydropower_mw": 1050,
+      "max_operational_level_m": 330,
+      "min_operational_level_m": 300,
+      "current_storage_bcm_estimated": 9.5,
+      "fill_percentage_estimated": 85,
+      "status": "operational",
+      "downstream_governorates": ["Nineveh", "Salah_al-Din", "Baghdad", "Wasit", "Maysan", "Basra"],
+      "known_risks": ["تربة جبسية في الأساسات تحتاج صيانة مستمرة", "إذا انهار يؤثر على بغداد"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "haditha",
+      "name_ar": "سد حديثة",
+      "name_en": "Haditha Dam",
+      "river": "Euphrates",
+      "river_ar": "الفرات",
+      "governorate": "Al-Anbar",
+      "governorate_ar": "الأنبار",
+      "coordinates": { "lat": 34.2056, "lng": 42.3553 },
+      "purpose": ["water_storage", "hydropower", "flood_control", "irrigation"],
+      "total_capacity_bcm": 8.28,
+      "live_storage_bcm": 6.4,
+      "year_completed": 1986,
+      "hydropower_mw": 660,
+      "current_storage_bcm_estimated": 6.5,
+      "fill_percentage_estimated": 78,
+      "status": "operational",
+      "note": "السد الوحيد الكبير على الفرات داخل العراق",
+      "downstream_governorates": ["Al-Anbar", "Babil", "Karbala", "Najaf", "Diwaniyah", "Muthanna", "Dhi_Qar", "Basra"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "dokan",
+      "name_ar": "سد دوكان",
+      "name_en": "Dokan Dam",
+      "river": "Lesser_Zab",
+      "river_ar": "الزاب الصغير",
+      "governorate": "Sulaymaniyah",
+      "governorate_ar": "السليمانية",
+      "coordinates": { "lat": 35.9531, "lng": 44.9550 },
+      "purpose": ["water_storage", "hydropower", "irrigation"],
+      "total_capacity_bcm": 6.8,
+      "year_completed": 1959,
+      "hydropower_mw": 400,
+      "current_storage_bcm_estimated": 6.0,
+      "fill_percentage_estimated": 88,
+      "status": "operational",
+      "downstream_governorates": ["Sulaymaniyah", "Kirkuk", "Salah_al-Din"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "darbandikhan",
+      "name_ar": "سد دربندخان",
+      "name_en": "Darbandikhan Dam",
+      "river": "Sirwan_Diyala",
+      "river_ar": "ديالى / سيروان",
+      "governorate": "Sulaymaniyah",
+      "governorate_ar": "السليمانية",
+      "coordinates": { "lat": 35.1147, "lng": 45.7028 },
+      "purpose": ["water_storage", "hydropower", "irrigation"],
+      "total_capacity_bcm": 3.0,
+      "year_completed": 1961,
+      "hydropower_mw": 249,
+      "current_storage_bcm_estimated": 2.6,
+      "fill_percentage_estimated": 87,
+      "status": "operational",
+      "known_risks": ["تأثر بالزلازل (زلزال 2017)", "انزلاقات أرضية"],
+      "downstream_governorates": ["Diyala", "Baghdad"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "hamrin",
+      "name_ar": "سد حمرين",
+      "name_en": "Hamrin Dam",
+      "river": "Diyala",
+      "river_ar": "ديالى",
+      "governorate": "Diyala",
+      "governorate_ar": "ديالى",
+      "coordinates": { "lat": 34.1167, "lng": 44.9667 },
+      "purpose": ["water_storage", "irrigation"],
+      "total_capacity_bcm": 2.06,
+      "live_storage_bcm": 2.04,
+      "height_m": 40,
+      "length_m": 3360,
+      "year_completed": 1981,
+      "current_storage_bcm_estimated": 1.7,
+      "fill_percentage_estimated": 82,
+      "status": "operational",
+      "downstream_governorates": ["Diyala", "Baghdad"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "adhaim",
+      "name_ar": "سد العظيم",
+      "name_en": "Adhaim Dam",
+      "river": "Adhaim",
+      "river_ar": "العظيم",
+      "governorate": "Diyala",
+      "governorate_ar": "ديالى",
+      "coordinates": { "lat": 34.7333, "lng": 44.5167 },
+      "purpose": ["water_storage", "flood_control", "irrigation"],
+      "total_capacity_bcm": 1.5,
+      "year_completed": 2000,
+      "current_storage_bcm_estimated": 0.9,
+      "fill_percentage_estimated": 60,
+      "status": "operational",
+      "downstream_governorates": ["Diyala", "Salah_al-Din"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "duhok",
+      "name_ar": "سد دهوك",
+      "name_en": "Duhok Dam",
+      "river": "Duhok_stream",
+      "river_ar": "نهر دهوك",
+      "governorate": "Duhok",
+      "governorate_ar": "دهوك",
+      "coordinates": { "lat": 36.8842, "lng": 42.9956 },
+      "purpose": ["water_supply", "irrigation"],
+      "total_capacity_bcm": 0.052,
+      "year_completed": 1988,
+      "current_storage_bcm_estimated": 0.04,
+      "fill_percentage_estimated": 77,
+      "status": "operational",
+      "downstream_governorates": ["Duhok"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real",
+        "current_storage": "estimated"
+      }
+    },
+    {
+      "id": "samarra_barrage",
+      "name_ar": "سدة سامراء",
+      "name_en": "Samarra Barrage",
+      "river": "Tigris",
+      "river_ar": "دجلة",
+      "governorate": "Salah_al-Din",
+      "governorate_ar": "صلاح الدين",
+      "coordinates": { "lat": 34.2333, "lng": 43.8500 },
+      "purpose": ["flow_regulation", "flood_control", "diversion_to_tharthar"],
+      "type": "barrage",
+      "max_discharge_m3s": 9000,
+      "year_completed": 1956,
+      "note": "ينقل فيضانات دجلة إلى بحيرة الثرثار",
+      "status": "operational",
+      "downstream_governorates": ["Salah_al-Din", "Baghdad"],
+      "data_quality": {
+        "capacity": "real",
+        "location": "real"
+      }
+    },
+    {
+      "id": "kut_barrage",
+      "name_ar": "سدة الكوت",
+      "name_en": "Kut Barrage",
+      "river": "Tigris",
+      "river_ar": "دجلة",
+      "governorate": "Wasit",
+      "governorate_ar": "واسط",
+      "coordinates": { "lat": 32.5072, "lng": 45.8261 },
+      "purpose": ["irrigation_diversion", "flow_regulation"],
+      "type": "barrage",
+      "year_completed": 1939,
+      "status": "operational",
+      "note": "تغذي شط الغراف وقنوات ري واسط",
+      "downstream_governorates": ["Wasit", "Maysan", "Dhi_Qar", "Basra"],
+      "data_quality": {
+        "location": "real"
+      }
+    },
+    {
+      "id": "ramadi_barrage",
+      "name_ar": "سدة الرمادي",
+      "name_en": "Ramadi Barrage",
+      "river": "Euphrates",
+      "river_ar": "الفرات",
+      "governorate": "Al-Anbar",
+      "governorate_ar": "الأنبار",
+      "coordinates": { "lat": 33.4258, "lng": 43.3081 },
+      "purpose": ["flood_control", "diversion_to_habbaniyah"],
+      "type": "barrage",
+      "year_completed": 1956,
+      "status": "operational",
+      "note": "تحوّل فيضانات الفرات إلى بحيرة الحبانية",
+      "downstream_governorates": ["Al-Anbar", "Baghdad"],
+      "data_quality": {
+        "location": "real"
+      }
+    },
+    {
+      "id": "hindiya_barrage",
+      "name_ar": "سدة الهندية",
+      "name_en": "Hindiya Barrage",
+      "river": "Euphrates",
+      "river_ar": "الفرات",
+      "governorate": "Babil",
+      "governorate_ar": "بابل",
+      "coordinates": { "lat": 32.7167, "lng": 44.2667 },
+      "purpose": ["irrigation_diversion", "flow_regulation"],
+      "type": "barrage",
+      "year_completed": 1913,
+      "year_rebuilt": 1989,
+      "status": "operational",
+      "note": "أقدم سدة كبرى في العراق، تغذي شط الحلة",
+      "downstream_governorates": ["Babil", "Karbala", "Najaf", "Diwaniyah"],
+      "data_quality": {
+        "location": "real"
+      }
+    }
+  ]
+}

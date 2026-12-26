@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "title": "Iraq Lakes & Marshes Database",
+    "title_ar": "قاعدة بيانات البحيرات والأهوار في العراق",
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "sources": [
+      "Abdullah et al. (2019). Water Resources Projects: Reservoirs and Marshes",
+      "Wikipedia / FAO / UNEP Mesopotamian Marshlands",
+      "ResearchGate - Al-Razzaza Lake monitoring studies (2020-2023)"
+    ]
+  },
+  "lakes": [
+    {
+      "id": "tharthar",
+      "name_ar": "بحيرة الثرثار",
+      "name_en": "Lake Tharthar",
+      "type": "artificial_reservoir",
+      "coordinates": { "lat": 33.9667, "lng": 43.2333 },
+      "governorates": ["Salah_al-Din", "Al-Anbar"],
+      "governorates_ar": ["صلاح الدين", "الأنبار"],
+      "surface_area_km2": 2050,
+      "max_capacity_bcm": 85,
+      "max_level_amsl_m": 65,
+      "floor_level_amsl_m": -3,
+      "year_completed": 1956,
+      "fed_by": ["Tigris via Samarra Barrage"],
+      "feeds": ["Tigris (return via Dhira'a Dijla canal)", "Euphrates (via Tharthar-Euphrates canal)"],
+      "purpose": "تخزين فيضانات دجلة وتغذية النهرين في الجفاف",
+      "current_role": "احتياطي استراتيجي للنهرين",
+      "water_quality": "ملوحة عالية - تزيد من ملوحة دجلة عند الاسترجاع",
+      "data_quality": {
+        "capacity": "real",
+        "location": "real"
+      }
+    },
+    {
+      "id": "habbaniyah",
+      "name_ar": "بحيرة الحبانية",
+      "name_en": "Lake Habbaniyah",
+      "type": "artificial_reservoir",
+      "coordinates": { "lat": 33.3000, "lng": 43.5667 },
+      "governorate_ar": "الأنبار",
+      "governorate": "Al-Anbar",
+      "max_storage_bcm": 3.26,
+      "surface_area_km2_range": [128, 389],
+      "max_level_amsl_m": 40,
+      "floor_level_amsl_m": 17,
+      "year_completed": 1956,
+      "fed_by": ["Euphrates via Ramadi Barrage / Dhiban Canal"],
+      "feeds": ["Euphrates (regulated release)", "Lake Razzaza (overflow)"],
+      "purpose": "تخزين فيضانات الفرات وحماية بغداد من الفيضان",
+      "current_status": "جفاف متزايد منذ 2020",
+      "data_quality": {
+        "capacity": "real",
+        "location": "real"
+      }
+    },
+    {
+      "id": "razzaza",
+      "name_ar": "بحيرة الرزازة",
+      "name_en": "Lake Razzaza / Lake Milh",
+      "type": "artificial_reservoir",
+      "coordinates": { "lat": 32.6833, "lng": 43.6667 },
+      "governorate_ar": "كربلاء",
+      "governorate": "Karbala",
+      "historical_surface_area_1990_km2": 1810,
+      "current_surface_area_2023_km2": 221,
+      "area_loss_1989_to_2019_percent": 84,
+      "year_completed": 1969,
+      "fed_by": ["Lake Habbaniyah overflow via Sin al-Thibban canal"],
+      "purpose": "احتياط فيضي للفرات",
+      "current_status": "كارثة بيئية - فقدت 84% من مساحتها",
+      "water_quality": "ملوحة شديدة ومتزايدة، اختفاء معظم الأسماك",
+      "main_risks": ["جفاف مستمر", "ملوحة عالية", "تهديد بيئي وتراثي"],
+      "data_quality": {
+        "historical_area": "real",
+        "current_area": "real_satellite_2023",
+        "location": "real"
+      }
+    }
+  ],
+  "marshes": [
+    {
+      "id": "hawizeh",
+      "name_ar": "أهوار الحويزة",
+      "name_en": "Hawizeh Marshes",
+      "type": "natural_marsh",
+      "coordinates": { "lat": 31.6500, "lng": 47.6500 },
+      "governorate_ar": "ميسان",
+      "governorate": "Maysan",
+      "shared_with": ["Iran"],
+      "fed_by": ["Tigris distributaries (Al-Musharrah, Al-Kahla)", "Karkheh from Iran (reduced)"],
+      "status": "أفضل الأهوار حالاً، استرجاع جيد بعد 2003",
+      "unesco_world_heritage": true,
+      "data_quality": {
+        "location": "real"
+      }
+    },
+    {
+      "id": "central_marshes",
+      "name_ar": "الأهوار الوسطى",
+      "name_en": "Central Marshes",
+      "type": "natural_marsh",
+      "coordinates": { "lat": 31.0000, "lng": 47.0000 },
+      "governorates": ["Dhi_Qar", "Maysan"],
+      "governorates_ar": ["ذي قار", "ميسان"],
+      "fed_by": ["Tigris distributaries (Shatt al-Muminah, Majar al-Kabir)"],
+      "status": "استرجاع جزئي - متضرر من الجفاف 2020-2025",
+      "unesco_world_heritage": true,
+      "data_quality": {
+        "location": "real"
+      }
+    },
+    {
+      "id": "hammar",
+      "name_ar": "أهوار الحمار",
+      "name_en": "Hammar Marshes",
+      "type": "natural_marsh",
+      "coordinates": { "lat": 30.7500, "lng": 47.0000 },
+      "governorates": ["Dhi_Qar", "Basra"],
+      "governorates_ar": ["ذي قار", "البصرة"],
+      "fed_by": ["Euphrates", "Tigris (Shatt al-Gharraf)"],
+      "status": "متأثر بالجفاف والملوحة، استرجاع متذبذب",
+      "unesco_world_heritage": true,
+      "data_quality": {
+        "location": "real"
+      }
+    }
+  ],
+  "notes": {
+    "marshes_general": "الأهوار العراقية مدرجة في التراث العالمي لليونسكو منذ 2016. كانت أكبر منظومة رطبة في غرب آسيا. صدام جففها بعد 1991، استُرجعت جزئياً بعد 2003 لكنها تتدهور مجدداً بسبب الجفاف."
+  }
+}

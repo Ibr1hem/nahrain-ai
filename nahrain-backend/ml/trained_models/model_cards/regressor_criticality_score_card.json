@@ -1,0 +1,149 @@
+{
+  "model_name": "nahrain_digital_twin_regressor_criticality_score",
+  "model_version": "2.0.0",
+  "training_data_type": "synthetic_scenarios",
+  "ground_truth_source": "water_balance_simulation",
+  "validated_on_real_world_data": false,
+  "validation_method": "scenario_holdout",
+  "scenario_scope": "synthetic_digital_twin",
+  "generated_at": "2026-12-26T16:34:24",
+  "purpose": "Predict the simulator output `criticality_score` from the same scenario inputs the classifier consumes, providing continuous-valued context for the risk tier.",
+  "target": "criticality_score",
+  "model_family": "XGBoostRegressor",
+  "input_features": [
+    "season",
+    "rainfall_mm",
+    "temperature_c",
+    "tigris_flow_m3s",
+    "euphrates_flow_m3s",
+    "dam_fill_percent",
+    "upstream_reduction_turkey_pct",
+    "upstream_reduction_iran_pct",
+    "population_pressure",
+    "agriculture_pressure",
+    "demand_mcm",
+    "supply_mcm",
+    "water_quality_index",
+    "salinity_pressure",
+    "external_dependency_score",
+    "region_upstream",
+    "region_midstream",
+    "region_downstream",
+    "region_delta",
+    "season_1",
+    "season_2",
+    "season_3",
+    "season_4",
+    "supply_demand_gap_mcm",
+    "supply_demand_ratio_raw",
+    "upstream_total_cut_pct",
+    "tigris_flow_norm",
+    "euphrates_flow_norm",
+    "pressure_load",
+    "cut_x_low_storage",
+    "rainfall_per_season_demand",
+    "flow_x_dependency"
+  ],
+  "feature_count": 32,
+  "dropped_leakage_features": [],
+  "model_stage": "pre_simulation",
+  "performance": {
+    "train": {
+      "mae": 0.006452865793673001,
+      "rmse": 0.008812708686598657,
+      "r2": 0.9981920870375146
+    },
+    "val": {
+      "mae": 0.007585896695890715,
+      "rmse": 0.010669132496521905,
+      "r2": 0.9974234179220727
+    },
+    "test": {
+      "mae": 0.007628766650784016,
+      "rmse": 0.010919449319591408,
+      "r2": 0.9972874154628647
+    },
+    "cross_validation": {
+      "cv_rmse_mean": 0.010451602376142023,
+      "cv_rmse_std": 0.0002562883899732666,
+      "cv_mae_mean": 0.007444679169817567,
+      "cv_mae_std": 0.0001414238856134338
+    },
+    "scenario_holdouts": {
+      "boundary": {
+        "mae": 0.010227849997997283,
+        "rmse": 0.013839659901806198,
+        "r2": 0.98971575978226
+      },
+      "combined_crisis": {
+        "mae": 0.006094921562830606,
+        "rmse": 0.009054553419264408,
+        "r2": 0.9884894804748793
+      },
+      "extreme_drought": {
+        "mae": 0.0064140065372784915,
+        "rmse": 0.009514273486886875,
+        "r2": 0.9892963661506967
+      },
+      "low_dam_storage": {
+        "mae": 0.010640638087828955,
+        "rmse": 0.014862287279855323,
+        "r2": 0.9879345097002123
+      },
+      "normal": {
+        "mae": 0.006594810163756212,
+        "rmse": 0.00906537458449287,
+        "r2": 0.9953621936761176
+      },
+      "southern_salinity": {
+        "mae": 0.010104133060216904,
+        "rmse": 0.01354101810849743,
+        "r2": 0.989248567303865
+      },
+      "stress_extreme_low_rain_high_demand": {
+        "mae": 0.015177728103160858,
+        "rmse": 0.019015570382779547,
+        "r2": 0.9761480849967747
+      },
+      "stress_high_demand_low_dam": {
+        "mae": 0.011431579898118972,
+        "rmse": 0.015345776514358552,
+        "r2": 0.9672954918013182
+      },
+      "stress_high_salinity_low_flow": {
+        "mae": 0.008461761919657387,
+        "rmse": 0.011621603638667015,
+        "r2": 0.9899274126111057
+      },
+      "stress_sudden_upstream_shock": {
+        "mae": 0.011244992162744202,
+        "rmse": 0.014573046114325985,
+        "r2": 0.9902456031151635
+      },
+      "stress_unseen_combined_crisis": {
+        "mae": 0.007745173278490705,
+        "rmse": 0.011301159332125327,
+        "r2": 0.9780147486608936
+      },
+      "upstream_shock": {
+        "mae": 0.008330208107312519,
+        "rmse": 0.011049087325901532,
+        "r2": 0.994096377558785
+      }
+    }
+  },
+  "conformal_prediction_intervals": {
+    "calibration_set_size": 1998,
+    "abs_residual_q50": 0.005459923362731933,
+    "abs_residual_q80": 0.011466737785339355,
+    "abs_residual_q90": 0.016538308329582203,
+    "abs_residual_q95": 0.020440412416458092
+  },
+  "intended_use": "Supply a point estimate of `criticality_score` for synthetic-twin what-if analysis, alongside split-conformal 80%/90% prediction intervals for honest uncertainty reporting.",
+  "known_limitations": [
+    "All metrics are on synthetic scenarios; the model has never been evaluated against real Iraqi measurements.",
+    "Targets are produced by simulate_scenario(); any bias in that function is inherited by the regressor.",
+    "Split-conformal intervals give marginal coverage only \u2014 they are not conditional on scenario type or governorate."
+  ],
+  "not_intended_for_real_world_operational_prediction": "This model is NOT intended for real-world operational prediction. It was trained on synthetic scenarios generated for the digital twin, and validation reflects performance on unseen synthetic archetypes only. Deploying this model against live water-system measurements without real-world calibration and supervision would be unsafe."
+}

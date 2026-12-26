@@ -1,0 +1,2043 @@
+{
+  "model_name": "nahrain_water_quality_impact",
+  "model_version": "2.0.0",
+  "training_data_type": "synthetic_scenarios",
+  "ground_truth_source": "water_balance_simulation",
+  "validated_on_real_world_data": false,
+  "validation_method": "scenario_holdout",
+  "scenario_scope": "synthetic_digital_twin",
+  "generated_at": "2026-12-26T16:34:24",
+  "purpose": "Predict 30-day WQI, water-quality stress index, and a salinity risk tier, with emphasis on southern Iraq dynamics.",
+  "intended_use": "Surface water-quality consequences of scenarios.",
+  "trained_on": "2026-12-26T16:32:41",
+  "training_samples": 20000,
+  "performance": {
+    "regressors": {
+      "predicted_wqi_30d": {
+        "train": {
+          "mae": 0.12588253938336266,
+          "rmse": 0.17232747902876464,
+          "r2": 0.9998924597649756
+        },
+        "val": {
+          "mae": 0.1571301334551493,
+          "rmse": 0.23344545920848525,
+          "r2": 0.9998049335916818
+        },
+        "test": {
+          "mae": 0.1551176020396551,
+          "rmse": 0.22969812320324748,
+          "r2": 0.999805057721368
+        },
+        "cross_validation": {
+          "cv_rmse_mean": 0.22782402213588915,
+          "cv_rmse_std": 0.005727294397517412,
+          "cv_mae_mean": 0.15562512545743815,
+          "cv_mae_std": 0.0029153357436063386
+        },
+        "scenario_holdouts": {
+          "boundary": {
+            "mae": 0.1634379022722032,
+            "rmse": 0.2505399592060126,
+            "r2": 0.9997513048572592
+          },
+          "combined_crisis": {
+            "mae": 0.16368922064030955,
+            "rmse": 0.23713910525880957,
+            "r2": 0.9998216816478168
+          },
+          "extreme_drought": {
+            "mae": 0.14723438771396208,
+            "rmse": 0.21063840178204662,
+            "r2": 0.9998311075629481
+          },
+          "low_dam_storage": {
+            "mae": 0.1518874858425564,
+            "rmse": 0.21777220244312342,
+            "r2": 0.9997985107139676
+          },
+          "normal": {
+            "mae": 0.14666705359124066,
+            "rmse": 0.21793317909669915,
+            "r2": 0.999797341996829
+          },
+          "southern_salinity": {
+            "mae": 0.1567077034545901,
+            "rmse": 0.22789988809309936,
+            "r2": 0.9998004488377568
+          },
+          "stress_extreme_low_rain_high_demand": {
+            "mae": 0.15145976080915657,
+            "rmse": 0.21920499087339496,
+            "r2": 0.999783177719118
+          },
+          "stress_high_demand_low_dam": {
+            "mae": 0.15823589653625503,
+            "rmse": 0.23794727100606441,
+            "r2": 0.9997609458547265
+          },
+          "stress_high_salinity_low_flow": {
+            "mae": 0.585772256477102,
+            "rmse": 0.8656444946203028,
+            "r2": 0.9976489723287287
+          },
+          "stress_sudden_upstream_shock": {
+            "mae": 0.2588041819769115,
+            "rmse": 0.36082803462759266,
+            "r2": 0.9996597608167748
+          },
+          "stress_unseen_combined_crisis": {
+            "mae": 0.21535025463714608,
+            "rmse": 0.3296115043284419,
+            "r2": 0.9996691872905564
+          },
+          "upstream_shock": {
+            "mae": 0.18137416357133632,
+            "rmse": 0.2541973494061905,
+            "r2": 0.9998068508022333
+          }
+        },
+        "overfit_underfit_flags": {
+          "overfit": false,
+          "underfit": false,
+          "train_test_gap": 0.05737064417448284
+        },
+        "top_features": [
+          {
+            "feature": "water_quality_index",
+            "importance": 0.4570150375366211
+          },
+          {
+            "feature": "region_midstream",
+            "importance": 0.2134796530008316
+          },
+          {
+            "feature": "salinity_pressure",
+            "importance": 0.10669472813606262
+          },
+          {
+            "feature": "region_downstream",
+            "importance": 0.08562442660331726
+          },
+          {
+            "feature": "region_upstream",
+            "importance": 0.06675795465707779
+          },
+          {
+            "feature": "rainfall_per_season_demand",
+            "importance": 0.030642040073871613
+          },
+          {
+            "feature": "season_1",
+            "importance": 0.01658434048295021
+          },
+          {
+            "feature": "region_delta",
+            "importance": 0.005945058073848486
+          }
+        ]
+      },
+      "water_quality_stress_index": {
+        "train": {
+          "mae": 0.0021309872431336204,
+          "rmse": 0.003220641489762353,
+          "r2": 0.9996762968505203
+        },
+        "val": {
+          "mae": 0.002283002560260682,
+          "rmse": 0.0033576988870014863,
+          "r2": 0.9996514078326111
+        },
+        "test": {
+          "mae": 0.002286047248834232,
+          "rmse": 0.003392251149071821,
+          "r2": 0.9996354743086003
+        },
+        "cross_validation": {
+          "cv_rmse_mean": 0.0034042573232699103,
+          "cv_rmse_std": 0.00017972374885928772,
+          "cv_mae_mean": 0.002224881354413822,
+          "cv_mae_std": 4.936796409153008e-05
+        },
+        "scenario_holdouts": {
+          "boundary": {
+            "mae": 0.002197824023177537,
+            "rmse": 0.0033086632414901502,
+            "r2": 0.9996080651059845
+          },
+          "combined_crisis": {
+            "mae": 0.0028217793849507965,
+            "rmse": 0.004630754046902056,
+            "r2": 0.999364065148142
+          },
+          "extreme_drought": {
+            "mae": 0.002293563840309778,
+            "rmse": 0.003087018494380305,
+            "r2": 0.9996506810260624
+          },
+          "low_dam_storage": {
+            "mae": 0.002193340192957471,
+            "rmse": 0.003207162708377539,
+            "r2": 0.999606835008939
+          },
+          "normal": {
+            "mae": 0.001980154917188299,
+            "rmse": 0.0029491231400672058,
+            "r2": 0.9996791912015544
+          },
+          "southern_salinity": {
+            "mae": 0.0025276144162453703,
+            "rmse": 0.0035338138153727812,
+            "r2": 0.9996217064645171
+          },
+          "stress_extreme_low_rain_high_demand": {
+            "mae": 0.002119110970914363,
+            "rmse": 0.0030090754971459346,
+            "r2": 0.9995860175422816
+          },
+          "stress_high_demand_low_dam": {
+            "mae": 0.002313876477430265,
+            "rmse": 0.003346266535680863,
+            "r2": 0.9995735960669434
+          },
+          "stress_high_salinity_low_flow": {
+            "mae": 0.0073711203821897504,
+            "rmse": 0.009267646162151961,
+            "r2": 0.9971726351768317
+          },
+          "stress_sudden_upstream_shock": {
+            "mae": 0.004221391952522099,
+            "rmse": 0.00797701711540945,
+            "r2": 0.9986174171721467
+          },
+          "stress_unseen_combined_crisis": {
+            "mae": 0.003813253174304963,
+            "rmse": 0.00700111314717439,
+            "r2": 0.9985742475231681
+          },
+          "upstream_shock": {
+            "mae": 0.0027419875253451354,
+            "rmse": 0.0038590872625863496,
+            "r2": 0.999607326913681
+          }
+        },
+        "overfit_underfit_flags": {
+          "overfit": false,
+          "underfit": false,
+          "train_test_gap": 0.00017160965930946822
+        },
+        "top_features": [
+          {
+            "feature": "water_quality_index",
+            "importance": 0.5724421739578247
+          },
+          {
+            "feature": "salinity_pressure",
+            "importance": 0.24480392038822174
+          },
+          {
+            "feature": "region_delta",
+            "importance": 0.1045043095946312
+          },
+          {
+            "feature": "external_dependency_score",
+            "importance": 0.019680488854646683
+          },
+          {
+            "feature": "region_downstream",
+            "importance": 0.016628723591566086
+          },
+          {
+            "feature": "rainfall_mm",
+            "importance": 0.012835262343287468
+          },
+          {
+            "feature": "region_midstream",
+            "importance": 0.008851784281432629
+          },
+          {
+            "feature": "rainfall_per_season_demand",
+            "importance": 0.0033929101191461086
+          }
+        ]
+      }
+    },
+    "salinity_classifier": {
+      "labels": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "train": {
+        "accuracy": 0.9994166666666666,
+        "balanced_accuracy": 0.9992318683317465,
+        "f1_macro": 0.9993935205632692,
+        "f1_weighted": 0.9994166460439766,
+        "per_class": {
+          "low": {
+            "precision": 1.0,
+            "recall": 0.9982857142857143,
+            "f1": 0.9991421218187018,
+            "support": 1750
+          },
+          "medium": {
+            "precision": 0.9989653388515262,
+            "recall": 0.9997411338338079,
+            "f1": 0.9993530857808255,
+            "support": 3863
+          },
+          "high": {
+            "precision": 0.9992576095025983,
+            "recall": 0.9997524139638524,
+            "f1": 0.9995049504950495,
+            "support": 4039
+          },
+          "critical": {
+            "precision": 1.0,
+            "recall": 0.9991482112436116,
+            "f1": 0.9995739241585002,
+            "support": 2348
+          }
+        },
+        "confusion_matrix": [
+          [
+            1747,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            3862,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            4038,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            2346
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "classification_report": {
+          "low": {
+            "precision": 1.0,
+            "recall": 0.9982857142857143,
+            "f1-score": 0.9991421218187018,
+            "support": 1750.0
+          },
+          "medium": {
+            "precision": 0.9989653388515262,
+            "recall": 0.9997411338338079,
+            "f1-score": 0.9993530857808255,
+            "support": 3863.0
+          },
+          "high": {
+            "precision": 0.9992576095025983,
+            "recall": 0.9997524139638524,
+            "f1-score": 0.9995049504950495,
+            "support": 4039.0
+          },
+          "critical": {
+            "precision": 1.0,
+            "recall": 0.9991482112436116,
+            "f1-score": 0.9995739241585002,
+            "support": 2348.0
+          },
+          "accuracy": 0.9994166666666666,
+          "macro avg": {
+            "precision": 0.9995557370885311,
+            "recall": 0.9992318683317465,
+            "f1-score": 0.9993935205632692,
+            "support": 12000.0
+          },
+          "weighted avg": {
+            "precision": 0.9994170490637034,
+            "recall": 0.9994166666666666,
+            "f1-score": 0.9994166460439766,
+            "support": 12000.0
+          }
+        }
+      },
+      "val": {
+        "accuracy": 0.996,
+        "balanced_accuracy": 0.9963174518863418,
+        "f1_macro": 0.9966484919638418,
+        "f1_weighted": 0.9960014942354818,
+        "per_class": {
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 583
+          },
+          "medium": {
+            "precision": 0.9953452288595811,
+            "recall": 0.9961180124223602,
+            "f1": 0.9957314707023671,
+            "support": 1288
+          },
+          "high": {
+            "precision": 0.9925980754996299,
+            "recall": 0.9955456570155902,
+            "f1": 0.994069681245367,
+            "support": 1347
+          },
+          "critical": {
+            "precision": 1.0,
+            "recall": 0.9936061381074168,
+            "f1": 0.9967928159076331,
+            "support": 782
+          }
+        },
+        "confusion_matrix": [
+          [
+            583,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1283,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            1341,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            777
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "classification_report": {
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 583.0
+          },
+          "medium": {
+            "precision": 0.9953452288595811,
+            "recall": 0.9961180124223602,
+            "f1-score": 0.9957314707023671,
+            "support": 1288.0
+          },
+          "high": {
+            "precision": 0.9925980754996299,
+            "recall": 0.9955456570155902,
+            "f1-score": 0.994069681245367,
+            "support": 1347.0
+          },
+          "critical": {
+            "precision": 1.0,
+            "recall": 0.9936061381074168,
+            "f1-score": 0.9967928159076331,
+            "support": 782.0
+          },
+          "accuracy": 0.996,
+          "macro avg": {
+            "precision": 0.9969858260898027,
+            "recall": 0.9963174518863418,
+            "f1-score": 0.9966484919638418,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9960085656172855,
+            "recall": 0.996,
+            "f1-score": 0.9960014942354818,
+            "support": 4000.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.996,
+        "balanced_accuracy": 0.9960928255700271,
+        "f1_macro": 0.9964638907622192,
+        "f1_weighted": 0.9960006073100798,
+        "per_class": {
+          "low": {
+            "precision": 1.0,
+            "recall": 0.9982847341337907,
+            "f1": 0.9991416309012876,
+            "support": 583
+          },
+          "medium": {
+            "precision": 0.994577846630519,
+            "recall": 0.9976689976689976,
+            "f1": 0.9961210240496509,
+            "support": 1287
+          },
+          "high": {
+            "precision": 0.9940652818991098,
+            "recall": 0.9948032665181886,
+            "f1": 0.9944341372912802,
+            "support": 1347
+          },
+          "critical": {
+            "precision": 0.9987163029525032,
+            "recall": 0.9936143039591315,
+            "f1": 0.9961587708066582,
+            "support": 783
+          }
+        },
+        "confusion_matrix": [
+          [
+            582,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1284,
+            3,
+            0
+          ],
+          [
+            0,
+            6,
+            1340,
+            1
+          ],
+          [
+            0,
+            0,
+            5,
+            778
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "classification_report": {
+          "low": {
+            "precision": 1.0,
+            "recall": 0.9982847341337907,
+            "f1-score": 0.9991416309012876,
+            "support": 583.0
+          },
+          "medium": {
+            "precision": 0.994577846630519,
+            "recall": 0.9976689976689976,
+            "f1-score": 0.9961210240496509,
+            "support": 1287.0
+          },
+          "high": {
+            "precision": 0.9940652818991098,
+            "recall": 0.9948032665181886,
+            "f1-score": 0.9944341372912802,
+            "support": 1347.0
+          },
+          "critical": {
+            "precision": 0.9987163029525032,
+            "recall": 0.9936143039591315,
+            "f1-score": 0.9961587708066582,
+            "support": 783.0
+          },
+          "accuracy": 0.996,
+          "macro avg": {
+            "precision": 0.9968398578705331,
+            "recall": 0.9960928255700271,
+            "f1-score": 0.9964638907622192,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9960056221358473,
+            "recall": 0.996,
+            "f1-score": 0.9960006073100798,
+            "support": 4000.0
+          }
+        }
+      },
+      "cross_validation": {
+        "cv_accuracy_mean": 0.9966000000000002,
+        "cv_accuracy_std": 0.0005830951894845457,
+        "cv_balanced_accuracy_mean": 0.996834305987309,
+        "cv_f1_macro_mean": 0.9968171167543574,
+        "cv_f1_macro_std": 0.0005328675448495993
+      },
+      "scenario_holdouts": {
+        "boundary": {
+          "accuracy": 0.9933333333333333,
+          "balanced_accuracy": 0.9926984126984127,
+          "f1_macro": 0.994297856153031,
+          "f1_weighted": 0.9933347310454765,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.9866666666666667,
+              "f1": 0.9932885906040269,
+              "support": 75
+            },
+            "medium": {
+              "precision": 0.9839357429718876,
+              "recall": 1.0,
+              "f1": 0.9919028340080972,
+              "support": 245
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.9841269841269841,
+              "f1": 0.992,
+              "support": 189
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 91
+            }
+          },
+          "confusion_matrix": [
+            [
+              74,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              245,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              186,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              91
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 0.9866666666666667,
+              "f1-score": 0.9932885906040269,
+              "support": 75.0
+            },
+            "medium": {
+              "precision": 0.9839357429718876,
+              "recall": 1.0,
+              "f1-score": 0.9919028340080972,
+              "support": 245.0
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.9841269841269841,
+              "f1-score": 0.992,
+              "support": 189.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 91.0
+            },
+            "accuracy": 0.9933333333333333,
+            "macro avg": {
+              "precision": 0.9959839357429718,
+              "recall": 0.9926984126984127,
+              "f1-score": 0.994297856153031,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9934404283801874,
+              "recall": 0.9933333333333333,
+              "f1-score": 0.9933347310454765,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 75,
+            "medium": 245,
+            "high": 189,
+            "critical": 91
+          }
+        },
+        "combined_crisis": {
+          "accuracy": 0.9983333333333333,
+          "balanced_accuracy": 0.9983818770226538,
+          "f1_macro": 0.9986640356086877,
+          "f1_weighted": 0.9983326180942711,
+          "per_class": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 77
+            },
+            "high": {
+              "precision": 0.9968553459119497,
+              "recall": 1.0,
+              "f1": 0.9984251968503937,
+              "support": 317
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9951456310679612,
+              "f1": 0.9975669099756691,
+              "support": 206
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              317,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              205
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 77.0
+            },
+            "high": {
+              "precision": 0.9968553459119497,
+              "recall": 1.0,
+              "f1-score": 0.9984251968503937,
+              "support": 317.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9951456310679612,
+              "f1-score": 0.9975669099756691,
+              "support": 206.0
+            },
+            "accuracy": 0.9983333333333333,
+            "macro avg": {
+              "precision": 0.7492138364779874,
+              "recall": 0.7487864077669903,
+              "f1-score": 0.7489980267065157,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9983385744234801,
+              "recall": 0.9983333333333333,
+              "f1-score": 0.9983326180942711,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 0,
+            "medium": 77,
+            "high": 317,
+            "critical": 206
+          }
+        },
+        "extreme_drought": {
+          "accuracy": 0.9983333333333333,
+          "balanced_accuracy": 0.9991610738255033,
+          "f1_macro": 0.9986504639030334,
+          "f1_weighted": 0.9983350306665416,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "medium": {
+              "precision": 0.9925925925925926,
+              "recall": 1.0,
+              "f1": 0.9962825278810409,
+              "support": 134
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.9966442953020134,
+              "f1": 0.9983193277310924,
+              "support": 298
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 163
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              134,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              297,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              163
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "medium": {
+              "precision": 0.9925925925925926,
+              "recall": 1.0,
+              "f1-score": 0.9962825278810409,
+              "support": 134.0
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.9966442953020134,
+              "f1-score": 0.9983193277310924,
+              "support": 298.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 163.0
+            },
+            "accuracy": 0.9983333333333333,
+            "macro avg": {
+              "precision": 0.9981481481481481,
+              "recall": 0.9991610738255033,
+              "f1-score": 0.9986504639030334,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9983456790123457,
+              "recall": 0.9983333333333333,
+              "f1-score": 0.9983350306665416,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 5,
+            "medium": 134,
+            "high": 298,
+            "critical": 163
+          }
+        },
+        "low_dam_storage": {
+          "accuracy": 0.995,
+          "balanced_accuracy": 0.9939926396305383,
+          "f1_macro": 0.9951858860602028,
+          "f1_weighted": 0.9949945014767407,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 113
+            },
+            "medium": {
+              "precision": 0.9915966386554622,
+              "recall": 1.0,
+              "f1": 0.9957805907172996,
+              "support": 236
+            },
+            "high": {
+              "precision": 0.9940476190476191,
+              "recall": 0.9881656804733728,
+              "f1": 0.9910979228486647,
+              "support": 169
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9878048780487805,
+              "f1": 0.9938650306748467,
+              "support": 82
+            }
+          },
+          "confusion_matrix": [
+            [
+              113,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              236,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              167,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              81
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 113.0
+            },
+            "medium": {
+              "precision": 0.9915966386554622,
+              "recall": 1.0,
+              "f1-score": 0.9957805907172996,
+              "support": 236.0
+            },
+            "high": {
+              "precision": 0.9940476190476191,
+              "recall": 0.9881656804733728,
+              "f1-score": 0.9910979228486647,
+              "support": 169.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9878048780487805,
+              "f1-score": 0.9938650306748467,
+              "support": 82.0
+            },
+            "accuracy": 0.995,
+            "macro avg": {
+              "precision": 0.9964110644257703,
+              "recall": 0.9939926396305383,
+              "f1-score": 0.9951858860602028,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9950180905695611,
+              "recall": 0.995,
+              "f1-score": 0.9949945014767407,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 113,
+            "medium": 236,
+            "high": 169,
+            "critical": 82
+          }
+        },
+        "normal": {
+          "accuracy": 0.9966666666666667,
+          "balanced_accuracy": 0.9939102564102564,
+          "f1_macro": 0.9954606188232629,
+          "f1_weighted": 0.9966613820786046,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 168
+            },
+            "medium": {
+              "precision": 0.9958847736625515,
+              "recall": 1.0,
+              "f1": 0.9979381443298969,
+              "support": 242
+            },
+            "high": {
+              "precision": 0.9923076923076923,
+              "recall": 0.9923076923076923,
+              "f1": 0.9923076923076923,
+              "support": 130
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9833333333333333,
+              "f1": 0.9915966386554622,
+              "support": 60
+            }
+          },
+          "confusion_matrix": [
+            [
+              168,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              242,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              129,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              59
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 168.0
+            },
+            "medium": {
+              "precision": 0.9958847736625515,
+              "recall": 1.0,
+              "f1-score": 0.9979381443298969,
+              "support": 242.0
+            },
+            "high": {
+              "precision": 0.9923076923076923,
+              "recall": 0.9923076923076923,
+              "f1-score": 0.9923076923076923,
+              "support": 130.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9833333333333333,
+              "f1-score": 0.9915966386554622,
+              "support": 60.0
+            },
+            "accuracy": 0.9966666666666667,
+            "macro avg": {
+              "precision": 0.997048116492561,
+              "recall": 0.9939102564102564,
+              "f1-score": 0.9954606188232629,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9966735253772292,
+              "recall": 0.9966666666666667,
+              "f1-score": 0.9966613820786046,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 168,
+            "medium": 242,
+            "high": 130,
+            "critical": 60
+          }
+        },
+        "southern_salinity": {
+          "accuracy": 0.9983333333333333,
+          "balanced_accuracy": 0.9983221476510067,
+          "f1_macro": 0.9985782027545369,
+          "f1_weighted": 0.9983324609852067,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 70
+            },
+            "medium": {
+              "precision": 0.9953703703703703,
+              "recall": 1.0,
+              "f1": 0.9976798143851509,
+              "support": 215
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.9932885906040269,
+              "f1": 0.9966329966329966,
+              "support": 149
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 166
+            }
+          },
+          "confusion_matrix": [
+            [
+              70,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              215,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              148,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              166
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 70.0
+            },
+            "medium": {
+              "precision": 0.9953703703703703,
+              "recall": 1.0,
+              "f1-score": 0.9976798143851509,
+              "support": 215.0
+            },
+            "high": {
+              "precision": 1.0,
+              "recall": 0.9932885906040269,
+              "f1-score": 0.9966329966329966,
+              "support": 149.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 166.0
+            },
+            "accuracy": 0.9983333333333333,
+            "macro avg": {
+              "precision": 0.9988425925925926,
+              "recall": 0.9983221476510067,
+              "f1-score": 0.9985782027545369,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.998341049382716,
+              "recall": 0.9983333333333333,
+              "f1-score": 0.9983324609852067,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 70,
+            "medium": 215,
+            "high": 149,
+            "critical": 166
+          }
+        },
+        "stress_extreme_low_rain_high_demand": {
+          "accuracy": 0.9916666666666667,
+          "balanced_accuracy": 0.9951505789882942,
+          "f1_macro": 0.9937686096813723,
+          "f1_weighted": 0.9916713353304629,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "medium": {
+              "precision": 0.9806451612903225,
+              "recall": 0.9934640522875817,
+              "f1": 0.987012987012987,
+              "support": 153
+            },
+            "high": {
+              "precision": 0.9967532467532467,
+              "recall": 0.9871382636655949,
+              "f1": 0.9919224555735057,
+              "support": 311
+            },
+            "critical": {
+              "precision": 0.9923076923076923,
+              "recall": 1.0,
+              "f1": 0.9961389961389961,
+              "support": 129
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              152,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              307,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              129
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 7.0
+            },
+            "medium": {
+              "precision": 0.9806451612903225,
+              "recall": 0.9934640522875817,
+              "f1-score": 0.987012987012987,
+              "support": 153.0
+            },
+            "high": {
+              "precision": 0.9967532467532467,
+              "recall": 0.9871382636655949,
+              "f1-score": 0.9919224555735057,
+              "support": 311.0
+            },
+            "critical": {
+              "precision": 0.9923076923076923,
+              "recall": 1.0,
+              "f1-score": 0.9961389961389961,
+              "support": 129.0
+            },
+            "accuracy": 0.9916666666666667,
+            "macro avg": {
+              "precision": 0.9924265250878154,
+              "recall": 0.9951505789882942,
+              "f1-score": 0.9937686096813723,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9917277695422856,
+              "recall": 0.9916666666666667,
+              "f1-score": 0.9916713353304629,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 7,
+            "medium": 153,
+            "high": 311,
+            "critical": 129
+          }
+        },
+        "stress_high_demand_low_dam": {
+          "accuracy": 0.9916666666666667,
+          "balanced_accuracy": 0.9916873335170386,
+          "f1_macro": 0.9918001461521944,
+          "f1_weighted": 0.9916575073638182,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 61
+            },
+            "medium": {
+              "precision": 0.9957446808510638,
+              "recall": 1.0,
+              "f1": 0.997867803837953,
+              "support": 234
+            },
+            "high": {
+              "precision": 0.9894736842105263,
+              "recall": 0.9842931937172775,
+              "f1": 0.9868766404199475,
+              "support": 191
+            },
+            "critical": {
+              "precision": 0.9824561403508771,
+              "recall": 0.9824561403508771,
+              "f1": 0.9824561403508771,
+              "support": 114
+            }
+          },
+          "confusion_matrix": [
+            [
+              61,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              234,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              188,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              112
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 61.0
+            },
+            "medium": {
+              "precision": 0.9957446808510638,
+              "recall": 1.0,
+              "f1-score": 0.997867803837953,
+              "support": 234.0
+            },
+            "high": {
+              "precision": 0.9894736842105263,
+              "recall": 0.9842931937172775,
+              "f1-score": 0.9868766404199475,
+              "support": 191.0
+            },
+            "critical": {
+              "precision": 0.9824561403508771,
+              "recall": 0.9824561403508771,
+              "f1-score": 0.9824561403508771,
+              "support": 114.0
+            },
+            "accuracy": 0.9916666666666667,
+            "macro avg": {
+              "precision": 0.9919186263531168,
+              "recall": 0.9916873335170386,
+              "f1-score": 0.9918001461521944,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9916562150055991,
+              "recall": 0.9916666666666667,
+              "f1-score": 0.9916575073638182,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 61,
+            "medium": 234,
+            "high": 191,
+            "critical": 114
+          }
+        },
+        "stress_high_salinity_low_flow": {
+          "accuracy": 0.9983333333333333,
+          "balanced_accuracy": 0.9994305239179955,
+          "f1_macro": 0.9988188799385327,
+          "f1_weighted": 0.9983353699821129,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 21
+            },
+            "high": {
+              "precision": 0.9928571428571429,
+              "recall": 1.0,
+              "f1": 0.996415770609319,
+              "support": 139
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9977220956719818,
+              "f1": 0.9988597491448119,
+              "support": 439
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              21,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              139,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              438
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 21.0
+            },
+            "high": {
+              "precision": 0.9928571428571429,
+              "recall": 1.0,
+              "f1-score": 0.996415770609319,
+              "support": 139.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9977220956719818,
+              "f1-score": 0.9988597491448119,
+              "support": 439.0
+            },
+            "accuracy": 0.9983333333333333,
+            "macro avg": {
+              "precision": 0.9982142857142857,
+              "recall": 0.9994305239179955,
+              "f1-score": 0.9988188799385327,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9983452380952381,
+              "recall": 0.9983333333333333,
+              "f1-score": 0.9983353699821129,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 1,
+            "medium": 21,
+            "high": 139,
+            "critical": 439
+          }
+        },
+        "stress_sudden_upstream_shock": {
+          "accuracy": 0.9966666666666667,
+          "balanced_accuracy": 0.9979508196721312,
+          "f1_macro": 0.9978137860082305,
+          "f1_weighted": 0.996667524005487,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 35
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 106
+            },
+            "high": {
+              "precision": 0.9907834101382489,
+              "recall": 1.0,
+              "f1": 0.9953703703703703,
+              "support": 215
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9918032786885246,
+              "f1": 0.9958847736625515,
+              "support": 244
+            }
+          },
+          "confusion_matrix": [
+            [
+              35,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              106,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              215,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              242
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 35.0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 106.0
+            },
+            "high": {
+              "precision": 0.9907834101382489,
+              "recall": 1.0,
+              "f1-score": 0.9953703703703703,
+              "support": 215.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9918032786885246,
+              "f1-score": 0.9958847736625515,
+              "support": 244.0
+            },
+            "accuracy": 0.9966666666666667,
+            "macro avg": {
+              "precision": 0.9976958525345623,
+              "recall": 0.9979508196721312,
+              "f1-score": 0.9978137860082305,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9966973886328725,
+              "recall": 0.9966666666666667,
+              "f1-score": 0.996667524005487,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 35,
+            "medium": 106,
+            "high": 215,
+            "critical": 244
+          }
+        },
+        "stress_unseen_combined_crisis": {
+          "accuracy": 0.9983333333333333,
+          "balanced_accuracy": 0.998661311914324,
+          "f1_macro": 0.9987925405357534,
+          "f1_weighted": 0.9983329985279363,
+          "per_class": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 41
+            },
+            "high": {
+              "precision": 0.9967845659163987,
+              "recall": 1.0,
+              "f1": 0.998389694041868,
+              "support": 310
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9959839357429718,
+              "f1": 0.9979879275653923,
+              "support": 249
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              41,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              310,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              248
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 41.0
+            },
+            "high": {
+              "precision": 0.9967845659163987,
+              "recall": 1.0,
+              "f1-score": 0.998389694041868,
+              "support": 310.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9959839357429718,
+              "f1-score": 0.9979879275653923,
+              "support": 249.0
+            },
+            "accuracy": 0.9983333333333333,
+            "macro avg": {
+              "precision": 0.7491961414790997,
+              "recall": 0.748995983935743,
+              "f1-score": 0.749094405401815,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9983386923901393,
+              "recall": 0.9983333333333333,
+              "f1-score": 0.9983329985279363,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 0,
+            "medium": 41,
+            "high": 310,
+            "critical": 249
+          }
+        },
+        "upstream_shock": {
+          "accuracy": 0.9933333333333333,
+          "balanced_accuracy": 0.9940497874924104,
+          "f1_macro": 0.994742072828867,
+          "f1_weighted": 0.9933397401953951,
+          "per_class": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 63
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 0.9925925925925926,
+              "f1": 0.9962825278810409,
+              "support": 135
+            },
+            "high": {
+              "precision": 0.9820627802690582,
+              "recall": 1.0,
+              "f1": 0.9909502262443439,
+              "support": 219
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9836065573770492,
+              "f1": 0.9917355371900827,
+              "support": 183
+            }
+          },
+          "confusion_matrix": [
+            [
+              63,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              134,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              219,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              180
+            ]
+          ],
+          "confusion_matrix_labels": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "classification_report": {
+            "low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 63.0
+            },
+            "medium": {
+              "precision": 1.0,
+              "recall": 0.9925925925925926,
+              "f1-score": 0.9962825278810409,
+              "support": 135.0
+            },
+            "high": {
+              "precision": 0.9820627802690582,
+              "recall": 1.0,
+              "f1-score": 0.9909502262443439,
+              "support": 219.0
+            },
+            "critical": {
+              "precision": 1.0,
+              "recall": 0.9836065573770492,
+              "f1-score": 0.9917355371900827,
+              "support": 183.0
+            },
+            "accuracy": 0.9933333333333333,
+            "macro avg": {
+              "precision": 0.9955156950672646,
+              "recall": 0.9940497874924104,
+              "f1-score": 0.994742072828867,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.9934529147982062,
+              "recall": 0.9933333333333333,
+              "f1-score": 0.9933397401953951,
+              "support": 600.0
+            }
+          },
+          "class_distribution": {
+            "low": 63,
+            "medium": 135,
+            "high": 219,
+            "critical": 183
+          }
+        }
+      },
+      "overfit_underfit_flags": {
+        "overfit": false,
+        "underfit": false,
+        "train_test_gap": 0.0034166666666666234
+      },
+      "top_features": [
+        {
+          "feature": "salinity_pressure",
+          "importance": 0.4813583195209503
+        },
+        {
+          "feature": "region_delta",
+          "importance": 0.09685929119586945
+        },
+        {
+          "feature": "water_quality_index",
+          "importance": 0.09043588489294052
+        },
+        {
+          "feature": "rainfall_mm",
+          "importance": 0.0707193985581398
+        },
+        {
+          "feature": "region_downstream",
+          "importance": 0.0646415650844574
+        },
+        {
+          "feature": "season_3",
+          "importance": 0.043691620230674744
+        },
+        {
+          "feature": "rainfall_per_season_demand",
+          "importance": 0.028838567435741425
+        },
+        {
+          "feature": "region_midstream",
+          "importance": 0.027530159801244736
+        }
+      ]
+    }
+  },
+  "audit": {
+    "regressor_predicted_wqi_30d": {
+      "model": "water_quality_impact",
+      "target": "predicted_wqi_30d",
+      "model_stage": "pre_simulation",
+      "input_features_used": [
+        "season",
+        "rainfall_mm",
+        "temperature_c",
+        "tigris_flow_m3s",
+        "euphrates_flow_m3s",
+        "upstream_reduction_turkey_pct",
+        "upstream_reduction_iran_pct",
+        "salinity_pressure",
+        "water_quality_index",
+        "external_dependency_score",
+        "region_upstream",
+        "region_midstream",
+        "region_downstream",
+        "region_delta",
+        "season_1",
+        "season_2",
+        "season_3",
+        "season_4",
+        "upstream_total_cut_pct",
+        "tigris_flow_norm",
+        "euphrates_flow_norm",
+        "rainfall_per_season_demand"
+      ],
+      "input_feature_count": 22,
+      "simulator_output_columns_in_features": [],
+      "claims_to_learn_physics": true
+    },
+    "regressor_water_quality_stress_index": {
+      "model": "water_quality_impact",
+      "target": "water_quality_stress_index",
+      "model_stage": "pre_simulation",
+      "input_features_used": [
+        "season",
+        "rainfall_mm",
+        "temperature_c",
+        "tigris_flow_m3s",
+        "euphrates_flow_m3s",
+        "upstream_reduction_turkey_pct",
+        "upstream_reduction_iran_pct",
+        "salinity_pressure",
+        "water_quality_index",
+        "external_dependency_score",
+        "region_upstream",
+        "region_midstream",
+        "region_downstream",
+        "region_delta",
+        "season_1",
+        "season_2",
+        "season_3",
+        "season_4",
+        "upstream_total_cut_pct",
+        "tigris_flow_norm",
+        "euphrates_flow_norm",
+        "rainfall_per_season_demand"
+      ],
+      "input_feature_count": 22,
+      "simulator_output_columns_in_features": [],
+      "claims_to_learn_physics": true
+    },
+    "salinity_classifier": {
+      "model": "water_quality_impact",
+      "target": "salinity_risk_level",
+      "model_stage": "pre_simulation",
+      "input_features_used": [
+        "season",
+        "rainfall_mm",
+        "temperature_c",
+        "tigris_flow_m3s",
+        "euphrates_flow_m3s",
+        "upstream_reduction_turkey_pct",
+        "upstream_reduction_iran_pct",
+        "salinity_pressure",
+        "water_quality_index",
+        "external_dependency_score",
+        "region_upstream",
+        "region_midstream",
+        "region_downstream",
+        "region_delta",
+        "season_1",
+        "season_2",
+        "season_3",
+        "season_4",
+        "upstream_total_cut_pct",
+        "tigris_flow_norm",
+        "euphrates_flow_norm",
+        "rainfall_per_season_demand"
+      ],
+      "input_feature_count": 22,
+      "simulator_output_columns_in_features": [],
+      "claims_to_learn_physics": true
+    }
+  },
+  "known_limitations": [
+    "Quality projection is a 1st-order decay-and-recovery model; it ignores point-source pollution events and reservoir mixing.",
+    "Targets come from physics extensions, not measured Iraqi WQI data.",
+    "Salinity tier thresholds are global; local norms may differ."
+  ],
+  "not_intended_for_real_world_operational_prediction": "This model is NOT intended for real-world operational prediction. It was trained on synthetic scenarios generated for the digital twin, and validation reflects performance on unseen synthetic archetypes only. Deploying this model against live water-system measurements without real-world calibration and supervision would be unsafe."
+}

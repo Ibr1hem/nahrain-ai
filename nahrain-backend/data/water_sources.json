@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "title": "Iraq Water Sources & External Dependencies",
+    "title_ar": "مصادر المياه والاعتماد الخارجي - العراق",
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "sources": [
+      "FAO AQUASTAT Euphrates-Tigris (2009)",
+      "Fanack Water Iraq",
+      "Iraq Water Cooperation Agreement with Turkey (2023)",
+      "Rudaw / Iraqi Ministry of Water Resources statements (2025-2026)"
+    ]
+  },
+  "external_sources": [
+    {
+      "source_country": "Turkey",
+      "source_country_ar": "تركيا",
+      "rivers_affected": ["Tigris", "Euphrates", "Khabur"],
+      "annual_inflow_bcm": {
+        "tigris": 21.3,
+        "euphrates": 26.9,
+        "total": 48.2
+      },
+      "percentage_of_iraq_total_surface_water": 71,
+      "current_agreement": {
+        "year": 2023,
+        "name": "Water Cooperation Agreement",
+        "key_terms": "تركيا تطلق حد أدنى 500 م³/ث في دجلة، منها 260 م³/ث يجب أن يصل العراق"
+      },
+      "infrastructure_threat": {
+        "project": "GAP (Southeastern Anatolia Project)",
+        "key_dams": ["Atatürk", "Karakaya", "Ilisu", "Cizre"],
+        "potential_reduction_to_mosul_inflow_percent": 78,
+        "note": "كاراكايا + أتاتورك يقدران على تخزين كمية تساوي تقريباً وارد الفرات السنوي لسوريا"
+      },
+      "current_status_2026": "تدفقات قوية (>2500 م³/ث في دجلة) بسبب أمطار 2026 وامتلاء سدود تركيا"
+    },
+    {
+      "source_country": "Iran",
+      "source_country_ar": "إيران",
+      "rivers_affected": ["Lesser_Zab", "Diyala/Sirwan", "Karkheh→Hawizeh", "Karun→Shatt_al_Arab"],
+      "annual_inflow_bcm_total": 10,
+      "percentage_of_iraq_total_surface_water": 15,
+      "current_agreement": null,
+      "infrastructure_threat": {
+        "project": "109 dam construction plan announced 2019",
+        "impact": "انخفاض حاد في واردات سيروان (35% منذ بناء دربندخان)",
+        "key_concern": "نهر الكارون توقف عن إغذاء شط العرب → كارثة الملوحة في البصرة"
+      },
+      "current_status_2026": "تقليل ممنهج للواردات، خاصة في الجنوب"
+    },
+    {
+      "source_country": "Syria",
+      "source_country_ar": "سوريا",
+      "rivers_affected": ["Euphrates"],
+      "annual_inflow_bcm": 30.0,
+      "note": "سوريا ترانزيت للفرات من تركيا، تستخدم جزء وتُمرر الباقي",
+      "syrian_dams": ["Tabqa/Euphrates Dam", "Tishrin", "Mansoura"],
+      "current_status_2026": "تدفق >1000 م³/ث عند الحدود السورية-التركية، 400 م³/ث عند دخول العراق"
+    }
+  ],
+  "internal_sources": [
+    {
+      "name_ar": "الأمطار",
+      "name_en": "Rainfall",
+      "type": "precipitation",
+      "average_annual_bcm": 21.5,
+      "distribution_percent_by_region": {
+        "north_kurdistan": 60,
+        "central": 25,
+        "south": 15
+      },
+      "average_rainfall_mm_year": {
+        "north_mountains": 1200,
+        "central": 250,
+        "south": 100
+      },
+      "year_2025_status": "أسوأ سنة جفاف منذ 1933 - وزارة الموارد المائية العراقية",
+      "year_2026_status": "تحسن كبير - منطقة مرگه‌سور سجلت 2140 ملم بحلول مايو"
+    },
+    {
+      "name_ar": "المياه الجوفية",
+      "name_en": "Groundwater",
+      "type": "aquifer",
+      "estimated_annual_recharge_bcm": 1.2,
+      "main_aquifers": ["Western Desert", "Eastern foothills", "Mesopotamian alluvium"],
+      "usage_note": "محدود، خاصة في الصحراء الغربية والمحافظات الكردستانية",
+      "data_quality": "estimated"
+    }
+  ],
+  "dependency_summary": {
+    "iraq_total_estimated_surface_water_bcm_year": 80,
+    "external_dependency_percent": 71,
+    "iraq_internal_renewable_percent": 29,
+    "key_message_ar": "العراق يعتمد على دول الجوار في 71% من مياهه السطحية، مما يجعله من أكثر دول العالم هشاشة مائياً.",
+    "key_message_en": "Iraq depends on neighboring countries for 71% of its surface water, making it one of the most water-vulnerable countries globally."
+  }
+}

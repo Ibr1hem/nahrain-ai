@@ -1,0 +1,26 @@
+{
+  "comment": "Overlay of aliases not present in data/*.json. Use this for city proxies, alternative spellings, and Arabic variants.",
+  "entities": [
+    {"id": "dhi_qar", "type": "governorate", "aliases": ["Dhi Qar", "Thi Qar", "Thi-Qar", "Dhiqar", "Dhi-Qar", "Nasiriyah", "Nasiriya", "الناصرية", "ناصرية", "ذي قار", "ذيقار"]},
+    {"id": "basra", "type": "governorate", "aliases": ["Basra", "Basrah", "Al Basrah", "البصرة", "بصرة"]},
+    {"id": "muthanna", "type": "governorate", "aliases": ["Muthanna", "Muthanaa", "Samawah", "السماوة", "المثنى"]},
+    {"id": "maysan", "type": "governorate", "aliases": ["Maysan", "Missan", "Amarah", "العمارة", "ميسان"]},
+    {"id": "diwaniyah", "type": "governorate", "aliases": ["Diwaniyah", "Qadisiyah", "Al-Qadisiyah", "Al Qadisiyah", "القادسية", "الديوانية"]},
+    {"id": "diyala", "type": "governorate", "aliases": ["Diyala", "Baqubah", "Baquba", "بعقوبة", "ديالى", "ديالي"]},
+    {"id": "babil", "type": "governorate", "aliases": ["Babil", "Babylon", "Hillah", "Hilla", "الحلة", "بابل"]},
+    {"id": "najaf", "type": "governorate", "aliases": ["Najaf", "Al-Najaf", "النجف"]},
+    {"id": "karbala", "type": "governorate", "aliases": ["Karbala", "Kerbala", "كربلاء"]},
+    {"id": "wasit", "type": "governorate", "aliases": ["Wasit", "Wassit", "Kut", "الكوت", "واسط"]},
+    {"id": "baghdad", "type": "governorate", "aliases": ["Baghdad", "Bagdad", "بغداد"]},
+    {"id": "kirkuk", "type": "governorate", "aliases": ["Kirkuk", "Karkuk", "كركوك"]},
+    {"id": "anbar", "type": "governorate", "aliases": ["Anbar", "Al-Anbar", "Al Anbar", "Ramadi", "Fallujah", "الرمادي", "الفلوجة", "الأنبار", "الانبار"]},
+    {"id": "salah_al_din", "type": "governorate", "aliases": ["Salah al-Din", "Salah al Din", "Saladin", "Salahuddin", "Tikrit", "تكريت", "صلاح الدين"]},
+    {"id": "nineveh", "type": "governorate", "aliases": ["Nineveh", "Ninawa", "Ninevah", "Mosul", "الموصل", "نينوى"]},
+    {"id": "duhok", "type": "governorate", "aliases": ["Duhok", "Dohuk", "دهوك"]},
+    {"id": "erbil", "type": "governorate", "aliases": ["Erbil", "Arbil", "Hawler", "أربيل", "اربيل"]},
+    {"id": "sulaymaniyah", "type": "governorate", "aliases": ["Sulaymaniyah", "Sulaimaniyah", "Slemani", "Suly", "السليمانية"]},
+
+    {"id": "tigris", "type": "river", "aliases": ["Tigris", "دجلة"]},
+    {"id": "euphrates", "type": "river", "aliases": ["Euphrates", "الفرات"]}
+  ]
+}

@@ -1,0 +1,40 @@
+# n8n for the Nahrain "expert review" loop.
+#
+#   docker compose up -d      ->  n8n at http://localhost:5678
+#
+# Flow:  backend (host) --POST--> n8n webhook --> Telegram (Approve/Reject)
+#        Telegram tap --> n8n --POST--> backend approve/reject endpoint
+#
+# Because n8n runs in a container, it reaches the backend (running on the host)
+# via host.docker.internal — that's why BACKEND_URL below uses it.
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: nahrain-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=Asia/Baghdad
+      # Allow http cookies on localhost (dev) so the editor login works.
+      - N8N_SECURE_COOKIE=false
+      # Let workflow expressions read the env vars below ({{ $env.X }}).
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - N8N_RUNNERS_ENABLED=true
+      # ---- set these two, then `docker compose up -d` again ----
+      # Reviewer chat/group id the bot posts pending items to.
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      # Where n8n calls back to approve/reject. host.docker.internal = the host.
+      - BACKEND_URL=${BACKEND_URL:-http://host.docker.internal:8000}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    extra_hosts:
+      # Lets the container reach the host backend on Linux too (no-op on macOS).
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  n8n_data:

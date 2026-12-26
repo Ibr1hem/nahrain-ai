@@ -1,0 +1,182 @@
+{
+  "name": "Nahrain · Expert Knowledge Review",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "expert-review",
+        "options": {}
+      },
+      "id": "35812d78-f07b-41d6-adda-4c2b6a363048",
+      "name": "On pending capture (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "expert-review"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🌊 *New expert knowledge — pending review*\n\n👤 {{ $json.body.expert?.name || 'Unknown expert' }}\n📍 {{ [$json.body.entities?.river, $json.body.entities?.governorate, $json.body.entities?.topic].filter(Boolean).join(' · ') || '—' }}\n\n\"{{ $json.body.content }}\"\n\n`#{{ $json.body.id }}`",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Approve",
+                    "additionalFields": {
+                      "callback_data": "=a:{{ $json.body.id }}"
+                    }
+                  },
+                  {
+                    "text": "❌ Reject",
+                    "additionalFields": {
+                      "callback_data": "=r:{{ $json.body.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "5dc02c95-4a00-49a3-8cc2-e832d7e61812",
+      "name": "Notify reviewer (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "id": "b8234249-ac6e-4f89-b8ee-ba412bda25b5",
+      "name": "On Approve/Reject tap",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cq = $input.first().json.callback_query;\nconst [a, id] = (cq.data || '').split(':');\nreturn [{ json: {\n  action: a === 'a' ? 'approve' : 'reject',\n  ek_id: id,\n  approver: '@' + (cq.from.username || cq.from.first_name || String(cq.from.id)),\n  chat_id: cq.message.chat.id,\n  message_id: cq.message.message_id,\n  original_text: cq.message.text || ''\n} }];"
+      },
+      "id": "d53b27ee-47c6-4941-b3e9-40e70a98a09a",
+      "name": "Parse callback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/api/ai/expert-knowledge/{{ $json.ek_id }}/{{ $json.action }}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "approver",
+              "value": "={{ $json.approver }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9d449e52-7e12-42db-aa66-38146fd5bce4",
+      "name": "Apply decision (backend)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Parse callback').item.json.chat_id }}",
+        "messageId": "={{ $('Parse callback').item.json.message_id }}",
+        "text": "={{ $('Parse callback').item.json.original_text }}\n\n{{ $('Parse callback').item.json.action === 'approve' ? '✅ APPROVED' : '❌ REJECTED' }} by {{ $('Parse callback').item.json.approver }}",
+        "additionalFields": {}
+      },
+      "id": "9fad42f4-2937-4634-84e3-9916679e3199",
+      "name": "Update message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        848,
+        304
+      ]
+    }
+  ],
+  "connections": {
+    "On pending capture (webhook)": {
+      "main": [
+        [
+          {
+            "node": "Notify reviewer (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Approve/Reject tap": {
+      "main": [
+        [
+          {
+            "node": "Parse callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse callback": {
+      "main": [
+        [
+          {
+            "node": "Apply decision (backend)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply decision (backend)": {
+      "main": [
+        [
+          {
+            "node": "Update message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}

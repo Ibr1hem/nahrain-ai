@@ -1,0 +1,478 @@
+{
+  "model_name": "nahrain_digital_twin_risk_classifier",
+  "model_version": "2.0.0",
+  "training_data_type": "synthetic_scenarios",
+  "ground_truth_source": "water_balance_simulation",
+  "validated_on_real_world_data": false,
+  "validation_method": "scenario_holdout",
+  "scenario_scope": "synthetic_digital_twin",
+  "generated_at": "2026-12-26T16:34:24",
+  "purpose": "Predict the discrete water-risk tier (safe / warning / danger) from the 17-field scenario inputs for a given Iraqi governorate, as a fast approximation of simulate_scenario()'s composite criticality_score binning.",
+  "class_labels": [
+    "safe",
+    "warning",
+    "danger"
+  ],
+  "model_family": "XGBoostClassifier",
+  "label_derivation": "composite criticality_score thresholds (NOT classify_risk)",
+  "input_features": [
+    "season",
+    "rainfall_mm",
+    "temperature_c",
+    "tigris_flow_m3s",
+    "euphrates_flow_m3s",
+    "dam_fill_percent",
+    "upstream_reduction_turkey_pct",
+    "upstream_reduction_iran_pct",
+    "population_pressure",
+    "agriculture_pressure",
+    "demand_mcm",
+    "supply_mcm",
+    "water_quality_index",
+    "salinity_pressure",
+    "external_dependency_score",
+    "region_upstream",
+    "region_midstream",
+    "region_downstream",
+    "region_delta",
+    "season_1",
+    "season_2",
+    "season_3",
+    "season_4",
+    "supply_demand_gap_mcm",
+    "supply_demand_ratio_raw",
+    "upstream_total_cut_pct",
+    "tigris_flow_norm",
+    "euphrates_flow_norm",
+    "pressure_load",
+    "cut_x_low_storage",
+    "rainfall_per_season_demand",
+    "flow_x_dependency"
+  ],
+  "feature_count": 32,
+  "model_stage": "pre_simulation",
+  "performance": {
+    "synthetic_digital_twin_validation": {
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "per_class": {
+          "safe": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2344
+          },
+          "warning": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3344
+          },
+          "danger": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4512
+          }
+        },
+        "confusion_matrix": [
+          [
+            2344,
+            0,
+            0
+          ],
+          [
+            0,
+            3344,
+            0
+          ],
+          [
+            0,
+            0,
+            4512
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "safe",
+          "warning",
+          "danger"
+        ],
+        "classification_report": {
+          "safe": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2344.0
+          },
+          "warning": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3344.0
+          },
+          "danger": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4512.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10200.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10200.0
+          }
+        }
+      },
+      "validation": {
+        "accuracy": 0.975,
+        "balanced_accuracy": 0.9740124720838059,
+        "f1_macro": 0.9746363582025953,
+        "f1_weighted": 0.9749544462431643,
+        "per_class": {
+          "safe": {
+            "precision": 0.9807692307692307,
+            "recall": 0.9795134443021767,
+            "f1": 0.9801409352978859,
+            "support": 781
+          },
+          "warning": {
+            "precision": 0.9681818181818181,
+            "recall": 0.9551569506726457,
+            "f1": 0.9616252821670429,
+            "support": 1115
+          },
+          "danger": {
+            "precision": 0.9769736842105263,
+            "recall": 0.9873670212765957,
+            "f1": 0.9821428571428571,
+            "support": 1504
+          }
+        },
+        "confusion_matrix": [
+          [
+            765,
+            16,
+            0
+          ],
+          [
+            15,
+            1065,
+            35
+          ],
+          [
+            0,
+            19,
+            1485
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "safe",
+          "warning",
+          "danger"
+        ],
+        "classification_report": {
+          "safe": {
+            "precision": 0.9807692307692307,
+            "recall": 0.9795134443021767,
+            "f1-score": 0.9801409352978859,
+            "support": 781.0
+          },
+          "warning": {
+            "precision": 0.9681818181818181,
+            "recall": 0.9551569506726457,
+            "f1-score": 0.9616252821670429,
+            "support": 1115.0
+          },
+          "danger": {
+            "precision": 0.9769736842105263,
+            "recall": 0.9873670212765957,
+            "f1-score": 0.9821428571428571,
+            "support": 1504.0
+          },
+          "accuracy": 0.975,
+          "macro avg": {
+            "precision": 0.9753082443871918,
+            "recall": 0.9740124720838059,
+            "f1-score": 0.9746363582025953,
+            "support": 3400.0
+          },
+          "weighted avg": {
+            "precision": 0.9749623286929788,
+            "recall": 0.975,
+            "f1-score": 0.9749544462431643,
+            "support": 3400.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.9735,
+        "balanced_accuracy": 0.973012811234308,
+        "f1_macro": 0.9734932242900532,
+        "f1_weighted": 0.9735109717725822,
+        "per_class": {
+          "safe": {
+            "precision": 0.9846491228070176,
+            "recall": 0.9771490750816104,
+            "f1": 0.9808847624249044,
+            "support": 919
+          },
+          "warning": {
+            "precision": 0.9581749049429658,
+            "recall": 0.9610983981693364,
+            "f1": 0.9596344249809596,
+            "support": 1311
+          },
+          "danger": {
+            "precision": 0.979131415679639,
+            "recall": 0.9807909604519774,
+            "f1": 0.9799604854642958,
+            "support": 1770
+          }
+        },
+        "confusion_matrix": [
+          [
+            898,
+            21,
+            0
+          ],
+          [
+            14,
+            1260,
+            37
+          ],
+          [
+            0,
+            34,
+            1736
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "safe",
+          "warning",
+          "danger"
+        ],
+        "classification_report": {
+          "safe": {
+            "precision": 0.9846491228070176,
+            "recall": 0.9771490750816104,
+            "f1-score": 0.9808847624249044,
+            "support": 919.0
+          },
+          "warning": {
+            "precision": 0.9581749049429658,
+            "recall": 0.9610983981693364,
+            "f1-score": 0.9596344249809596,
+            "support": 1311.0
+          },
+          "danger": {
+            "precision": 0.979131415679639,
+            "recall": 0.9807909604519774,
+            "f1-score": 0.9799604854642958,
+            "support": 1770.0
+          },
+          "accuracy": 0.9735,
+          "macro avg": {
+            "precision": 0.9739851478098741,
+            "recall": 0.973012811234308,
+            "f1-score": 0.9734932242900532,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9735306124982096,
+            "recall": 0.9735,
+            "f1-score": 0.9735109717725822,
+            "support": 4000.0
+          }
+        }
+      }
+    },
+    "cross_validation": {
+      "cv_accuracy_mean": 0.97705,
+      "cv_accuracy_std": 0.002887040006650399,
+      "cv_f1_macro_mean": 0.9768280753280397,
+      "cv_f1_macro_std": 0.0028869326318918995
+    },
+    "scenario_holdouts_summary": {
+      "boundary": {
+        "n": 600,
+        "accuracy": 0.9683333333333334,
+        "balanced_accuracy": 0.9465780924046795,
+        "f1_macro": 0.957353833905558,
+        "f1_weighted": 0.9681242921829128,
+        "class_distribution": {
+          "safe": 59,
+          "warning": 362,
+          "danger": 179
+        },
+        "baseline_classify_risk_accuracy": 0.65
+      },
+      "combined_crisis": {
+        "n": 600,
+        "accuracy": 0.995,
+        "balanced_accuracy": 0.9536804026423403,
+        "f1_macro": 0.9638198227171313,
+        "f1_weighted": 0.994944021225704,
+        "class_distribution": {
+          "safe": 0,
+          "warning": 22,
+          "danger": 578
+        },
+        "baseline_classify_risk_accuracy": 0.9633333333333334
+      },
+      "extreme_drought": {
+        "n": 600,
+        "accuracy": 0.99,
+        "balanced_accuracy": 0.9617484808602391,
+        "f1_macro": 0.97411933860532,
+        "f1_weighted": 0.9898648454349389,
+        "class_distribution": {
+          "safe": 0,
+          "warning": 67,
+          "danger": 533
+        },
+        "baseline_classify_risk_accuracy": 0.8016666666666666
+      },
+      "low_dam_storage": {
+        "n": 600,
+        "accuracy": 0.9616666666666667,
+        "balanced_accuracy": 0.9095238095238095,
+        "f1_macro": 0.9187881665556263,
+        "f1_weighted": 0.9614383525154047,
+        "class_distribution": {
+          "safe": 15,
+          "warning": 273,
+          "danger": 312
+        },
+        "baseline_classify_risk_accuracy": 0.7333333333333333
+      },
+      "normal": {
+        "n": 600,
+        "accuracy": 0.9833333333333333,
+        "balanced_accuracy": 0.9371599203715992,
+        "f1_macro": 0.9510073260073261,
+        "f1_weighted": 0.9831891025641025,
+        "class_distribution": {
+          "safe": 411,
+          "warning": 165,
+          "danger": 24
+        },
+        "baseline_classify_risk_accuracy": 0.32166666666666666
+      },
+      "southern_salinity": {
+        "n": 600,
+        "accuracy": 0.955,
+        "balanced_accuracy": 0.9175523066138823,
+        "f1_macro": 0.9293698241674061,
+        "f1_weighted": 0.9548240472661613,
+        "class_distribution": {
+          "safe": 29,
+          "warning": 362,
+          "danger": 209
+        },
+        "baseline_classify_risk_accuracy": 0.7183333333333334
+      },
+      "stress_extreme_low_rain_high_demand": {
+        "n": 600,
+        "accuracy": 0.9266666666666666,
+        "balanced_accuracy": 0.8918177717891279,
+        "f1_macro": 0.9165209171746674,
+        "f1_weighted": 0.9265359873891315,
+        "class_distribution": {
+          "safe": 26,
+          "warning": 313,
+          "danger": 261
+        },
+        "baseline_classify_risk_accuracy": 0.6683333333333333
+      },
+      "stress_high_demand_low_dam": {
+        "n": 600,
+        "accuracy": 0.99,
+        "balanced_accuracy": 0.9285714285714286,
+        "f1_macro": 0.9588646647470177,
+        "f1_weighted": 0.989642122583299,
+        "class_distribution": {
+          "safe": 0,
+          "warning": 42,
+          "danger": 558
+        },
+        "baseline_classify_risk_accuracy": 0.93
+      },
+      "stress_high_salinity_low_flow": {
+        "n": 600,
+        "accuracy": 0.9733333333333334,
+        "balanced_accuracy": 0.9702818741833115,
+        "f1_macro": 0.860183711471044,
+        "f1_weighted": 0.974133196017851,
+        "class_distribution": {
+          "safe": 3,
+          "warning": 110,
+          "danger": 487
+        },
+        "baseline_classify_risk_accuracy": 0.66
+      },
+      "stress_sudden_upstream_shock": {
+        "n": 600,
+        "accuracy": 0.9633333333333334,
+        "balanced_accuracy": 0.9713497692221097,
+        "f1_macro": 0.9644564021489201,
+        "f1_weighted": 0.963290334255012,
+        "class_distribution": {
+          "safe": 55,
+          "warning": 216,
+          "danger": 329
+        },
+        "baseline_classify_risk_accuracy": 0.7616666666666667
+      },
+      "stress_unseen_combined_crisis": {
+        "n": 600,
+        "accuracy": 0.995,
+        "balanced_accuracy": 0.7491610738255033,
+        "f1_macro": 0.7844569512633217,
+        "f1_weighted": 0.9946449527002755,
+        "class_distribution": {
+          "safe": 0,
+          "warning": 4,
+          "danger": 596
+        },
+        "baseline_classify_risk_accuracy": 0.9933333333333333
+      },
+      "upstream_shock": {
+        "n": 600,
+        "accuracy": 0.975,
+        "balanced_accuracy": 0.9749588570034179,
+        "f1_macro": 0.9723987310194208,
+        "f1_weighted": 0.9749965168930685,
+        "class_distribution": {
+          "safe": 49,
+          "warning": 218,
+          "danger": 333
+        },
+        "baseline_classify_risk_accuracy": 0.6683333333333333
+      }
+    }
+  },
+  "calibration": {
+    "method": "isotonic",
+    "expected_calibration_error_raw": 0.013596420720219606,
+    "expected_calibration_error_calibrated": 0.004512468198777541
+  },
+  "intended_use": "Decision-support inside the synthetic digital twin: scoring what-if scenarios and triaging governorates within the simulator UI. Operates on synthetic inputs or live inputs projected into the simulator's schema.",
+  "known_limitations": [
+    "Performance numbers reflect synthetic archetypes; generalization to real Iraqi field measurements is unverified.",
+    "Trained labels come from simulate_scenario(), which is itself an approximation. Errors in the simulator propagate to the model.",
+    "Imbalanced holdout groups (e.g. low_dam_storage, several stress groups) skew raw accuracy upward; prefer balanced_accuracy and per-class precision/recall for those.",
+    "No temporal modeling: predictions are snapshot-only and cannot anticipate trends, lags, or seasonal carryover beyond the season feature."
+  ],
+  "not_intended_for_real_world_operational_prediction": "This model is NOT intended for real-world operational prediction. It was trained on synthetic scenarios generated for the digital twin, and validation reflects performance on unseen synthetic archetypes only. Deploying this model against live water-system measurements without real-world calibration and supervision would be unsafe."
+}

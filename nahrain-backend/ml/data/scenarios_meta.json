@@ -1,0 +1,30 @@
+{
+  "train_n": 20000,
+  "holdout_per_group": 600,
+  "seed": 1337,
+  "scenario_types": [
+    "normal",
+    "extreme_drought",
+    "upstream_shock",
+    "low_dam_storage",
+    "southern_salinity",
+    "combined_crisis",
+    "boundary"
+  ],
+  "stress_test_groups": [
+    "stress_unseen_combined_crisis",
+    "stress_extreme_low_rain_high_demand",
+    "stress_sudden_upstream_shock",
+    "stress_high_salinity_low_flow",
+    "stress_high_demand_low_dam"
+  ],
+  "training_mix": {
+    "normal": 0.28,
+    "extreme_drought": 0.12,
+    "upstream_shock": 0.12,
+    "low_dam_storage": 0.1,
+    "southern_salinity": 0.1,
+    "combined_crisis": 0.13,
+    "boundary": 0.15
+  }
+}

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.pytest_cache/
+.DS_Store
+ml/trained_models/*.pkl
+ml/trained_models/metrics.json
+
+# Written when the app runs
+data/ai.sqlite3*
+data/expert_sessions.json
+data/scenarios.json
+
+# Rebuilt by `python -m ml.dataset`
+ml/data/scenarios_*.csv

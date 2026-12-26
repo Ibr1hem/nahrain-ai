@@ -1,0 +1,197 @@
+{
+  "model_name": "nahrain_action_recommender",
+  "model_version": "2.0.0",
+  "training_data_type": "synthetic_scenarios",
+  "ground_truth_source": "simulate_scenario delta (baseline vs action-applied scenario)",
+  "validated_on_real_world_data": false,
+  "validation_method": "scenario_holdout",
+  "scenario_scope": "synthetic_digital_twin",
+  "generated_at": "2026-12-26T16:34:24",
+  "purpose": "Rank mitigation actions by predicted criticality_score reduction.",
+  "intended_use": "What-if recommendation surface for the operator UI.",
+  "trained_on": "2026-12-26T16:34:08",
+  "training_samples": 200000,
+  "performance": {
+    "train": {
+      "mae": 0.002364246758911086,
+      "rmse": 0.0038639294376769163,
+      "r2": 0.9914813442126464
+    },
+    "val": {
+      "mae": 0.00243082152007879,
+      "rmse": 0.004031172631621793,
+      "r2": 0.9907412361935382
+    },
+    "test": {
+      "mae": 0.0024391658920575408,
+      "rmse": 0.004060362652254376,
+      "r2": 0.9906697594587645
+    },
+    "cross_validation": {
+      "cv_rmse_mean": 0.005616164551033314,
+      "cv_rmse_std": 0.00016137324907549425,
+      "cv_mae_mean": 0.003474657018896409,
+      "cv_mae_std": 7.521047616239652e-05
+    },
+    "scenario_holdouts": {
+      "boundary": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.9733333333333333,
+        "top1_mean_realized_improvement": 0.14302499999999999,
+        "top1_mean_optimal_improvement": 0.14307599999999998,
+        "top1_regret": 5.099999999999883e-05,
+        "regression": {
+          "mae": 0.002762655917343938,
+          "rmse": 0.003845973926032797,
+          "r2": 0.9925725153408606
+        }
+      },
+      "combined_crisis": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.7133333333333334,
+        "top1_mean_realized_improvement": 0.038607999999999996,
+        "top1_mean_optimal_improvement": 0.038615,
+        "top1_regret": 7.0000000000003396e-06,
+        "regression": {
+          "mae": 0.0013920761435389855,
+          "rmse": 0.0031963100785450485,
+          "r2": 0.9835111306904332
+        }
+      },
+      "extreme_drought": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.7999999999999998,
+        "top1_mean_realized_improvement": 0.047728999999999994,
+        "top1_mean_optimal_improvement": 0.047916999999999994,
+        "top1_regret": 0.00018799999999999928,
+        "regression": {
+          "mae": 0.0016851507778140825,
+          "rmse": 0.003227269876743303,
+          "r2": 0.9867419772184354
+        }
+      },
+      "low_dam_storage": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.8633333333333333,
+        "top1_mean_realized_improvement": 0.126622,
+        "top1_mean_optimal_improvement": 0.12688,
+        "top1_regret": 0.0002579999999999999,
+        "regression": {
+          "mae": 0.004114319907723452,
+          "rmse": 0.006445619163312343,
+          "r2": 0.9780208415061054
+        }
+      },
+      "normal": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.9766666666666666,
+        "top1_mean_realized_improvement": 0.147475,
+        "top1_mean_optimal_improvement": 0.14765799999999998,
+        "top1_regret": 0.00018300000000000038,
+        "regression": {
+          "mae": 0.002076438771249559,
+          "rmse": 0.0032044761674407153,
+          "r2": 0.9953823137184361
+        }
+      },
+      "southern_salinity": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.9333333333333335,
+        "top1_mean_realized_improvement": 0.13108599999999998,
+        "top1_mean_optimal_improvement": 0.13111699999999998,
+        "top1_regret": 3.099999999999991e-05,
+        "regression": {
+          "mae": 0.002942728215584945,
+          "rmse": 0.004199190147737049,
+          "r2": 0.9902753403429284
+        }
+      },
+      "stress_extreme_low_rain_high_demand": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.83,
+        "top1_mean_realized_improvement": 0.070422,
+        "top1_mean_optimal_improvement": 0.071527,
+        "top1_regret": 0.0011050000000000005,
+        "regression": {
+          "mae": 0.003934398467943272,
+          "rmse": 0.0062990478528852974,
+          "r2": 0.9544458183064898
+        }
+      },
+      "stress_high_demand_low_dam": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.84,
+        "top1_mean_realized_improvement": 0.08480499999999999,
+        "top1_mean_optimal_improvement": 0.08544399999999999,
+        "top1_regret": 0.0006390000000000007,
+        "regression": {
+          "mae": 0.005075200113726944,
+          "rmse": 0.00820593901525951,
+          "r2": 0.9499674370070302
+        }
+      },
+      "stress_high_salinity_low_flow": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.8333333333333333,
+        "top1_mean_realized_improvement": 0.05506800000000001,
+        "top1_mean_optimal_improvement": 0.05569400000000001,
+        "top1_regret": 0.000626000000000001,
+        "regression": {
+          "mae": 0.0023684964983471052,
+          "rmse": 0.00425036850341315,
+          "r2": 0.9772168143633161
+        }
+      },
+      "stress_sudden_upstream_shock": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.82,
+        "top1_mean_realized_improvement": 0.06674499999999998,
+        "top1_mean_optimal_improvement": 0.06918299999999998,
+        "top1_regret": 0.002438,
+        "regression": {
+          "mae": 0.002745290032520517,
+          "rmse": 0.004946334070051536,
+          "r2": 0.9789565905369015
+        }
+      },
+      "stress_unseen_combined_crisis": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.6933333333333332,
+        "top1_mean_realized_improvement": 0.044080999999999995,
+        "top1_mean_optimal_improvement": 0.04465299999999999,
+        "top1_regret": 0.0005720000000000002,
+        "regression": {
+          "mae": 0.0017884678210485097,
+          "rmse": 0.003933710370148569,
+          "r2": 0.9781437781429533
+        }
+      },
+      "upstream_shock": {
+        "n_scenarios_evaluated": 100,
+        "topk_overlap_mean": 0.9166666666666665,
+        "top1_mean_realized_improvement": 0.081018,
+        "top1_mean_optimal_improvement": 0.08153300000000002,
+        "top1_regret": 0.0005149999999999977,
+        "regression": {
+          "mae": 0.0026780605465131445,
+          "rmse": 0.004554482150774609,
+          "r2": 0.983461551043866
+        }
+      }
+    }
+  },
+  "audit": {
+    "regressor_delta_criticality": {
+      "model": "action_recommender",
+      "target": "criticality_score_baseline - criticality_score_action",
+      "model_stage": "pre_simulation_features_plus_action_onehot",
+      "notes": "Features are baseline-scenario engineered inputs plus a 10-dim one-hot action vector. The label comes from re-simulating each action through simulate_scenario; the model never sees the action-applied scenario's simulator outputs as features."
+    }
+  },
+  "known_limitations": [
+    "Action effects are modeled through `ml.actions` apply functions; real-world cost, time-to-execute and political feasibility are out of scope.",
+    "The recommender ranks actions by simulator-predicted impact; it does not pursue Pareto-optimality across cost and impact.",
+    "Top-K accuracy is measured on synthetic scenarios \u2014 real-world deployment requires an additional impact-validation layer."
+  ],
+  "not_intended_for_real_world_operational_prediction": "This model is NOT intended for real-world operational prediction. It was trained on synthetic scenarios generated for the digital twin, and validation reflects performance on unseen synthetic archetypes only. Deploying this model against live water-system measurements without real-world calibration and supervision would be unsafe."
+}

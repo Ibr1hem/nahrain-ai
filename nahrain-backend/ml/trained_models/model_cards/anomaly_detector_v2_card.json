@@ -1,0 +1,122 @@
+{
+  "model_name": "nahrain_anomaly_detector_v2",
+  "model_version": "2.0.0",
+  "training_data_type": "synthetic_scenarios",
+  "ground_truth_source": "unsupervised over scenario_generator (synthetic) outputs",
+  "validated_on_real_world_data": false,
+  "validation_method": "per-archetype anomaly rate sanity check on holdouts",
+  "scenario_scope": "synthetic_digital_twin",
+  "generated_at": "2026-12-26T16:34:24",
+  "purpose": "Flag scenarios that fall outside the synthetic training distribution.",
+  "intended_use": "Triage whether an input would surprise the simulator.",
+  "trained_on": "2026-12-26T16:34:18",
+  "training_samples": 4538,
+  "performance": {
+    "test_rates": {
+      "iforest_rate": 0.044933920704845816,
+      "lof_rate": 0.051982378854625554,
+      "union_rate": 0.09427312775330396,
+      "both_agree_rate": 0.0026431718061674008
+    },
+    "scenario_holdout_rates": {
+      "boundary": {
+        "n": 600,
+        "iforest_rate": 0.835,
+        "lof_rate": 0.975,
+        "union_rate": 0.975,
+        "both_agree_rate": 0.835
+      },
+      "combined_crisis": {
+        "n": 600,
+        "iforest_rate": 1.0,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 1.0
+      },
+      "extreme_drought": {
+        "n": 600,
+        "iforest_rate": 1.0,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 1.0
+      },
+      "low_dam_storage": {
+        "n": 600,
+        "iforest_rate": 0.73,
+        "lof_rate": 0.99,
+        "union_rate": 0.99,
+        "both_agree_rate": 0.73
+      },
+      "normal": {
+        "n": 600,
+        "iforest_rate": 0.06166666666666667,
+        "lof_rate": 0.06166666666666667,
+        "union_rate": 0.11666666666666667,
+        "both_agree_rate": 0.006666666666666667
+      },
+      "southern_salinity": {
+        "n": 600,
+        "iforest_rate": 0.9633333333333334,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 0.9633333333333334
+      },
+      "stress_extreme_low_rain_high_demand": {
+        "n": 600,
+        "iforest_rate": 0.985,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 0.985
+      },
+      "stress_high_demand_low_dam": {
+        "n": 600,
+        "iforest_rate": 0.9883333333333333,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 0.9883333333333333
+      },
+      "stress_high_salinity_low_flow": {
+        "n": 600,
+        "iforest_rate": 1.0,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 1.0
+      },
+      "stress_sudden_upstream_shock": {
+        "n": 600,
+        "iforest_rate": 1.0,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 1.0
+      },
+      "stress_unseen_combined_crisis": {
+        "n": 600,
+        "iforest_rate": 1.0,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 1.0
+      },
+      "upstream_shock": {
+        "n": 600,
+        "iforest_rate": 0.9966666666666667,
+        "lof_rate": 1.0,
+        "union_rate": 1.0,
+        "both_agree_rate": 0.9966666666666667
+      }
+    }
+  },
+  "audit": {
+    "iforest_plus_lof": {
+      "model": "anomaly_detector_v2",
+      "target": "(unsupervised novelty)",
+      "model_stage": "pre_simulation",
+      "notes": "Both detectors trained on scenario inputs only; no labels."
+    }
+  },
+  "known_limitations": [
+    "Unsupervised \u2014 no ground-truth anomalies, only distributional novelty.",
+    "Trained on synthetic scenarios; real-world inputs may all look anomalous if they fall outside the simulator's input ranges.",
+    "Union rule favors recall over precision. For low-noise alerting, switch the consumer to the `both_flag` field."
+  ],
+  "not_intended_for_real_world_operational_prediction": "This model is NOT intended for real-world operational prediction. It was trained on synthetic scenarios generated for the digital twin, and validation reflects performance on unseen synthetic archetypes only. Deploying this model against live water-system measurements without real-world calibration and supervision would be unsafe."
+}

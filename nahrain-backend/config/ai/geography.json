@@ -1,0 +1,47 @@
+{
+  "comment": "Iraqi water geography reference. Used to ground upstream/downstream claims and prevent hallucinations.",
+  "rivers": {
+    "tigris": {
+      "flow_order": ["nineveh", "salah_al_din", "baghdad", "wasit", "maysan", "basra"],
+      "outlet": "shatt_al_arab"
+    },
+    "euphrates": {
+      "flow_order": ["anbar", "babil", "karbala", "najaf", "diwaniyah", "muthanna", "dhi_qar", "basra"],
+      "outlet": "shatt_al_arab"
+    }
+  },
+  "tributaries": {
+    "diyala": {
+      "river": "diyala",
+      "joins": "tigris",
+      "joins_near": "baghdad (just downstream)",
+      "kurdish_basin_source": true
+    },
+    "kirkuk": {
+      "river": "lesser_zab_adhaim",
+      "joins": "tigris",
+      "joins_near": "salah_al_din"
+    },
+    "duhok": {
+      "river": "khabur",
+      "joins": "tigris",
+      "joins_near": "upstream of nineveh"
+    },
+    "erbil": {
+      "river": "greater_zab_or_lesser_zab",
+      "joins": "tigris",
+      "joins_near": "nineveh or salah_al_din"
+    },
+    "sulaymaniyah": {
+      "river": "diyala_or_lesser_zab_headwaters",
+      "joins": "tigris",
+      "joins_near": "via diyala or lesser_zab"
+    }
+  },
+  "region_roles": {
+    "upstream": "entry of the river into Iraq — flow drops are felt here first.",
+    "midstream": "middle reaches — typically buffered by upstream dams.",
+    "downstream": "lower reaches — last to receive water; high vulnerability.",
+    "delta": "near the outlet (Shatt al-Arab / marshes) — most exposed to deficits and salinity."
+  }
+}
