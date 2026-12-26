@@ -1,12 +1,12 @@
 {
   "model_name": "nahrain_digital_twin_risk_classifier",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "water_balance_simulation",
   "validated_on_real_world_data": false,
   "validation_method": "scenario_holdout",
   "scenario_scope": "synthetic_digital_twin",
-  "generated_at": "2026-12-26T16:34:24",
+  "generated_at": "2026-12-26T17:51:57",
   "purpose": "Predict the discrete water-risk tier (safe / warning / danger) from the 17-field scenario inputs for a given Iraqi governorate, as a fast approximation of simulate_scenario()'s composite criticality_score binning.",
   "class_labels": [
     "safe",
@@ -63,36 +63,36 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 2344
+            "support": 1715
           },
           "warning": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3344
+            "support": 1775
           },
           "danger": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 4512
+            "support": 6710
           }
         },
         "confusion_matrix": [
           [
-            2344,
+            1715,
             0,
             0
           ],
           [
             0,
-            3344,
+            1775,
             0
           ],
           [
             0,
             0,
-            4512
+            6710
           ]
         ],
         "confusion_matrix_labels": [
@@ -105,19 +105,19 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 2344.0
+            "support": 1715.0
           },
           "warning": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 3344.0
+            "support": 1775.0
           },
           "danger": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 4512.0
+            "support": 6710.0
           },
           "accuracy": 1.0,
           "macro avg": {
@@ -135,45 +135,45 @@
         }
       },
       "validation": {
-        "accuracy": 0.975,
-        "balanced_accuracy": 0.9740124720838059,
-        "f1_macro": 0.9746363582025953,
-        "f1_weighted": 0.9749544462431643,
+        "accuracy": 0.9861764705882353,
+        "balanced_accuracy": 0.9791702080634866,
+        "f1_macro": 0.9790911564295607,
+        "f1_weighted": 0.9861592677116011,
         "per_class": {
           "safe": {
-            "precision": 0.9807692307692307,
-            "recall": 0.9795134443021767,
-            "f1": 0.9801409352978859,
-            "support": 781
+            "precision": 0.9792027729636048,
+            "recall": 0.9877622377622378,
+            "f1": 0.9834638816362054,
+            "support": 572
           },
           "warning": {
-            "precision": 0.9681818181818181,
-            "recall": 0.9551569506726457,
-            "f1": 0.9616252821670429,
-            "support": 1115
+            "precision": 0.9641638225255973,
+            "recall": 0.9560067681895094,
+            "f1": 0.9600679694137638,
+            "support": 591
           },
           "danger": {
-            "precision": 0.9769736842105263,
-            "recall": 0.9873670212765957,
-            "f1": 0.9821428571428571,
-            "support": 1504
+            "precision": 0.9937416182387125,
+            "recall": 0.9937416182387125,
+            "f1": 0.9937416182387125,
+            "support": 2237
           }
         },
         "confusion_matrix": [
           [
-            765,
-            16,
+            565,
+            7,
             0
           ],
           [
-            15,
-            1065,
-            35
+            12,
+            565,
+            14
           ],
           [
             0,
-            19,
-            1485
+            14,
+            2223
           ]
         ],
         "confusion_matrix_labels": [
@@ -183,78 +183,78 @@
         ],
         "classification_report": {
           "safe": {
-            "precision": 0.9807692307692307,
-            "recall": 0.9795134443021767,
-            "f1-score": 0.9801409352978859,
-            "support": 781.0
+            "precision": 0.9792027729636048,
+            "recall": 0.9877622377622378,
+            "f1-score": 0.9834638816362054,
+            "support": 572.0
           },
           "warning": {
-            "precision": 0.9681818181818181,
-            "recall": 0.9551569506726457,
-            "f1-score": 0.9616252821670429,
-            "support": 1115.0
+            "precision": 0.9641638225255973,
+            "recall": 0.9560067681895094,
+            "f1-score": 0.9600679694137638,
+            "support": 591.0
           },
           "danger": {
-            "precision": 0.9769736842105263,
-            "recall": 0.9873670212765957,
-            "f1-score": 0.9821428571428571,
-            "support": 1504.0
+            "precision": 0.9937416182387125,
+            "recall": 0.9937416182387125,
+            "f1-score": 0.9937416182387125,
+            "support": 2237.0
           },
-          "accuracy": 0.975,
+          "accuracy": 0.9861764705882353,
           "macro avg": {
-            "precision": 0.9753082443871918,
-            "recall": 0.9740124720838059,
-            "f1-score": 0.9746363582025953,
+            "precision": 0.9790360712426383,
+            "recall": 0.9791702080634866,
+            "f1-score": 0.9790911564295607,
             "support": 3400.0
           },
           "weighted avg": {
-            "precision": 0.9749623286929788,
-            "recall": 0.975,
-            "f1-score": 0.9749544462431643,
+            "precision": 0.9861543544846499,
+            "recall": 0.9861764705882353,
+            "f1-score": 0.9861592677116011,
             "support": 3400.0
           }
         }
       },
       "test": {
-        "accuracy": 0.9735,
-        "balanced_accuracy": 0.973012811234308,
-        "f1_macro": 0.9734932242900532,
-        "f1_weighted": 0.9735109717725822,
+        "accuracy": 0.98725,
+        "balanced_accuracy": 0.9803355984115338,
+        "f1_macro": 0.9806575436013866,
+        "f1_weighted": 0.9872396070052896,
         "per_class": {
           "safe": {
-            "precision": 0.9846491228070176,
-            "recall": 0.9771490750816104,
-            "f1": 0.9808847624249044,
-            "support": 919
+            "precision": 0.9836552748885586,
+            "recall": 0.9851190476190477,
+            "f1": 0.9843866171003718,
+            "support": 672
           },
           "warning": {
-            "precision": 0.9581749049429658,
-            "recall": 0.9610983981693364,
-            "f1": 0.9596344249809596,
-            "support": 1311
+            "precision": 0.9653679653679653,
+            "recall": 0.9612068965517241,
+            "f1": 0.9632829373650108,
+            "support": 696
           },
           "danger": {
-            "precision": 0.979131415679639,
-            "recall": 0.9807909604519774,
-            "f1": 0.9799604854642958,
-            "support": 1770
+            "precision": 0.9939255884586181,
+            "recall": 0.9946808510638298,
+            "f1": 0.994303076338777,
+            "support": 2632
           }
         },
         "confusion_matrix": [
           [
-            898,
-            21,
+            662,
+            10,
             0
           ],
           [
-            14,
-            1260,
-            37
+            11,
+            669,
+            16
           ],
           [
             0,
-            34,
-            1736
+            14,
+            2618
           ]
         ],
         "confusion_matrix_labels": [
@@ -264,208 +264,208 @@
         ],
         "classification_report": {
           "safe": {
-            "precision": 0.9846491228070176,
-            "recall": 0.9771490750816104,
-            "f1-score": 0.9808847624249044,
-            "support": 919.0
+            "precision": 0.9836552748885586,
+            "recall": 0.9851190476190477,
+            "f1-score": 0.9843866171003718,
+            "support": 672.0
           },
           "warning": {
-            "precision": 0.9581749049429658,
-            "recall": 0.9610983981693364,
-            "f1-score": 0.9596344249809596,
-            "support": 1311.0
+            "precision": 0.9653679653679653,
+            "recall": 0.9612068965517241,
+            "f1-score": 0.9632829373650108,
+            "support": 696.0
           },
           "danger": {
-            "precision": 0.979131415679639,
-            "recall": 0.9807909604519774,
-            "f1-score": 0.9799604854642958,
-            "support": 1770.0
+            "precision": 0.9939255884586181,
+            "recall": 0.9946808510638298,
+            "f1-score": 0.994303076338777,
+            "support": 2632.0
           },
-          "accuracy": 0.9735,
+          "accuracy": 0.98725,
           "macro avg": {
-            "precision": 0.9739851478098741,
-            "recall": 0.973012811234308,
-            "f1-score": 0.9734932242900532,
+            "precision": 0.9809829429050474,
+            "recall": 0.9803355984115338,
+            "f1-score": 0.9806575436013866,
             "support": 4000.0
           },
           "weighted avg": {
-            "precision": 0.9735306124982096,
-            "recall": 0.9735,
-            "f1-score": 0.9735109717725822,
+            "precision": 0.9872311493610746,
+            "recall": 0.98725,
+            "f1-score": 0.9872396070052896,
             "support": 4000.0
           }
         }
       }
     },
     "cross_validation": {
-      "cv_accuracy_mean": 0.97705,
-      "cv_accuracy_std": 0.002887040006650399,
-      "cv_f1_macro_mean": 0.9768280753280397,
-      "cv_f1_macro_std": 0.0028869326318918995
+      "cv_accuracy_mean": 0.9907,
+      "cv_accuracy_std": 0.0016309506430300083,
+      "cv_f1_macro_mean": 0.9866286442684522,
+      "cv_f1_macro_std": 0.002720045623328565
     },
     "scenario_holdouts_summary": {
       "boundary": {
         "n": 600,
-        "accuracy": 0.9683333333333334,
-        "balanced_accuracy": 0.9465780924046795,
-        "f1_macro": 0.957353833905558,
-        "f1_weighted": 0.9681242921829128,
+        "accuracy": 0.9866666666666667,
+        "balanced_accuracy": 0.9840161001788909,
+        "f1_macro": 0.9840562985769171,
+        "f1_weighted": 0.986690501680625,
         "class_distribution": {
-          "safe": 59,
-          "warning": 362,
-          "danger": 179
+          "safe": 100,
+          "warning": 156,
+          "danger": 344
         },
-        "baseline_classify_risk_accuracy": 0.65
+        "baseline_classify_risk_accuracy": 0.3016666666666667
       },
       "combined_crisis": {
         "n": 600,
-        "accuracy": 0.995,
-        "balanced_accuracy": 0.9536804026423403,
-        "f1_macro": 0.9638198227171313,
-        "f1_weighted": 0.994944021225704,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
         "class_distribution": {
           "safe": 0,
-          "warning": 22,
-          "danger": 578
+          "warning": 1,
+          "danger": 599
         },
-        "baseline_classify_risk_accuracy": 0.9633333333333334
+        "baseline_classify_risk_accuracy": 0.8616666666666667
       },
       "extreme_drought": {
         "n": 600,
-        "accuracy": 0.99,
-        "balanced_accuracy": 0.9617484808602391,
-        "f1_macro": 0.97411933860532,
-        "f1_weighted": 0.9898648454349389,
+        "accuracy": 0.9966666666666667,
+        "balanced_accuracy": 0.9285714285714286,
+        "f1_macro": 0.9606866727820731,
+        "f1_weighted": 0.9965413008343161,
         "class_distribution": {
           "safe": 0,
-          "warning": 67,
-          "danger": 533
+          "warning": 14,
+          "danger": 586
         },
-        "baseline_classify_risk_accuracy": 0.8016666666666666
+        "baseline_classify_risk_accuracy": 0.7
       },
       "low_dam_storage": {
         "n": 600,
-        "accuracy": 0.9616666666666667,
-        "balanced_accuracy": 0.9095238095238095,
-        "f1_macro": 0.9187881665556263,
-        "f1_weighted": 0.9614383525154047,
+        "accuracy": 0.9916666666666667,
+        "balanced_accuracy": 0.9211559321340128,
+        "f1_macro": 0.9188459907092041,
+        "f1_weighted": 0.9916981989876131,
         "class_distribution": {
-          "safe": 15,
-          "warning": 273,
-          "danger": 312
+          "safe": 5,
+          "warning": 61,
+          "danger": 534
         },
-        "baseline_classify_risk_accuracy": 0.7333333333333333
+        "baseline_classify_risk_accuracy": 0.485
       },
       "normal": {
         "n": 600,
         "accuracy": 0.9833333333333333,
-        "balanced_accuracy": 0.9371599203715992,
-        "f1_macro": 0.9510073260073261,
-        "f1_weighted": 0.9831891025641025,
+        "balanced_accuracy": 0.9819929713468581,
+        "f1_macro": 0.982746050826508,
+        "f1_weighted": 0.9832821146245059,
         "class_distribution": {
-          "safe": 411,
-          "warning": 165,
-          "danger": 24
+          "safe": 194,
+          "warning": 178,
+          "danger": 228
         },
-        "baseline_classify_risk_accuracy": 0.32166666666666666
+        "baseline_classify_risk_accuracy": 0.425
       },
       "southern_salinity": {
         "n": 600,
-        "accuracy": 0.955,
-        "balanced_accuracy": 0.9175523066138823,
-        "f1_macro": 0.9293698241674061,
-        "f1_weighted": 0.9548240472661613,
+        "accuracy": 0.9966666666666667,
+        "balanced_accuracy": 0.9883040935672515,
+        "f1_macro": 0.981387771012339,
+        "f1_weighted": 0.9966685543819929,
         "class_distribution": {
-          "safe": 29,
-          "warning": 362,
-          "danger": 209
+          "safe": 13,
+          "warning": 57,
+          "danger": 530
         },
-        "baseline_classify_risk_accuracy": 0.7183333333333334
+        "baseline_classify_risk_accuracy": 0.41833333333333333
       },
       "stress_extreme_low_rain_high_demand": {
         "n": 600,
-        "accuracy": 0.9266666666666666,
-        "balanced_accuracy": 0.8918177717891279,
-        "f1_macro": 0.9165209171746674,
-        "f1_weighted": 0.9265359873891315,
+        "accuracy": 0.995,
+        "balanced_accuracy": 0.9803921568627452,
+        "f1_macro": 0.9889790266975179,
+        "f1_weighted": 0.9949311421482535,
         "class_distribution": {
-          "safe": 26,
-          "warning": 313,
-          "danger": 261
+          "safe": 7,
+          "warning": 51,
+          "danger": 542
         },
-        "baseline_classify_risk_accuracy": 0.6683333333333333
+        "baseline_classify_risk_accuracy": 0.4583333333333333
       },
       "stress_high_demand_low_dam": {
         "n": 600,
-        "accuracy": 0.99,
-        "balanced_accuracy": 0.9285714285714286,
-        "f1_macro": 0.9588646647470177,
-        "f1_weighted": 0.989642122583299,
+        "accuracy": 0.9983333333333333,
+        "balanced_accuracy": 0.9991496598639455,
+        "f1_macro": 0.9795744680851064,
+        "f1_weighted": 0.9983659574468083,
         "class_distribution": {
           "safe": 0,
-          "warning": 42,
-          "danger": 558
+          "warning": 12,
+          "danger": 588
         },
-        "baseline_classify_risk_accuracy": 0.93
+        "baseline_classify_risk_accuracy": 0.805
       },
       "stress_high_salinity_low_flow": {
         "n": 600,
-        "accuracy": 0.9733333333333334,
-        "balanced_accuracy": 0.9702818741833115,
-        "f1_macro": 0.860183711471044,
-        "f1_weighted": 0.974133196017851,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
         "class_distribution": {
-          "safe": 3,
-          "warning": 110,
-          "danger": 487
+          "safe": 0,
+          "warning": 34,
+          "danger": 566
         },
-        "baseline_classify_risk_accuracy": 0.66
+        "baseline_classify_risk_accuracy": 0.49333333333333335
       },
       "stress_sudden_upstream_shock": {
         "n": 600,
-        "accuracy": 0.9633333333333334,
-        "balanced_accuracy": 0.9713497692221097,
-        "f1_macro": 0.9644564021489201,
-        "f1_weighted": 0.963290334255012,
+        "accuracy": 0.995,
+        "balanced_accuracy": 0.9928699955015744,
+        "f1_macro": 0.9835698884866589,
+        "f1_weighted": 0.9950362583230994,
         "class_distribution": {
-          "safe": 55,
-          "warning": 216,
-          "danger": 329
+          "safe": 23,
+          "warning": 57,
+          "danger": 520
         },
-        "baseline_classify_risk_accuracy": 0.7616666666666667
+        "baseline_classify_risk_accuracy": 0.535
       },
       "stress_unseen_combined_crisis": {
         "n": 600,
-        "accuracy": 0.995,
-        "balanced_accuracy": 0.7491610738255033,
-        "f1_macro": 0.7844569512633217,
-        "f1_weighted": 0.9946449527002755,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
         "class_distribution": {
           "safe": 0,
-          "warning": 4,
-          "danger": 596
+          "warning": 0,
+          "danger": 600
         },
-        "baseline_classify_risk_accuracy": 0.9933333333333333
+        "baseline_classify_risk_accuracy": 0.8866666666666667
       },
       "upstream_shock": {
         "n": 600,
-        "accuracy": 0.975,
-        "balanced_accuracy": 0.9749588570034179,
-        "f1_macro": 0.9723987310194208,
-        "f1_weighted": 0.9749965168930685,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
         "class_distribution": {
-          "safe": 49,
-          "warning": 218,
-          "danger": 333
+          "safe": 19,
+          "warning": 63,
+          "danger": 518
         },
-        "baseline_classify_risk_accuracy": 0.6683333333333333
+        "baseline_classify_risk_accuracy": 0.505
       }
     }
   },
   "calibration": {
     "method": "isotonic",
-    "expected_calibration_error_raw": 0.013596420720219606,
-    "expected_calibration_error_calibrated": 0.004512468198777541
+    "expected_calibration_error_raw": 0.0025619572699069984,
+    "expected_calibration_error_calibrated": 0.004657666234157849
   },
   "intended_use": "Decision-support inside the synthetic digital twin: scoring what-if scenarios and triaging governorates within the simulator UI. Operates on synthetic inputs or live inputs projected into the simulator's schema.",
   "known_limitations": [

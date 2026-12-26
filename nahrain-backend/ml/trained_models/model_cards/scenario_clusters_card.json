@@ -1,348 +1,356 @@
 {
   "model_name": "nahrain_scenario_clusters",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "unsupervised over scenario_generator outputs (no labels)",
   "validated_on_real_world_data": false,
   "validation_method": "holdout silhouette / CH / DB + per-archetype cluster purity",
   "scenario_scope": "synthetic_digital_twin",
-  "generated_at": "2026-12-26T16:34:24",
+  "generated_at": "2026-12-26T17:51:57",
   "purpose": "Auto-discover risk profiles among scenarios and governorates.",
   "intended_use": "Case-based reasoning and group-level driver explanations.",
-  "trained_on": "2026-12-26T16:34:14",
+  "trained_on": "2026-12-26T17:51:48",
   "training_samples": 16000,
   "performance": {
     "validity_metrics": {
-      "silhouette_holdout": 0.24367430800816342,
-      "calinski_harabasz_holdout": 1051.7547379667558,
-      "davies_bouldin_holdout": 1.2405821775025219
+      "silhouette_holdout": 0.21945739096776148,
+      "calinski_harabasz_holdout": 1230.5422146782014,
+      "davies_bouldin_holdout": 1.4650228025163103
     },
     "profiles": [
       {
         "cluster_id": 0,
-        "name": "high_external_dependency_score__safe_dominant",
-        "size": 676,
-        "size_fraction": 0.0338,
-        "dominant_risk_level": "safe",
-        "risk_level_distribution": {
-          "safe": 0.46153846153846156,
-          "warning": 0.3224852071005917,
-          "danger": 0.21597633136094674
-        },
-        "dominant_drivers": [
-          {
-            "feature": "external_dependency_score",
-            "z_score": 2.5295809258302904,
-            "mean": 1.1999999999999997
-          },
-          {
-            "feature": "supply_mcm",
-            "z_score": 2.0849434447405355,
-            "mean": 2651.4993047337284
-          },
-          {
-            "feature": "water_quality_index",
-            "z_score": -1.9740037378170203,
-            "mean": 29.554215976331356
-          },
-          {
-            "feature": "salinity_pressure",
-            "z_score": 1.9297244351939773,
-            "mean": 89.46103550295858
-          },
-          {
-            "feature": "supply_demand_ratio_raw",
-            "z_score": 1.9015649889620072,
-            "mean": 0.8601770078989252
-          }
-        ],
-        "top_scenario_types": {
-          "normal": 304,
-          "boundary": 161,
-          "low_dam_storage": 105
-        },
-        "region_distribution": {
-          "delta": 1.0
-        },
-        "top_governorates": {
-          "basra": 676
-        }
-      },
-      {
-        "cluster_id": 1,
         "name": "high_upstream_reduction_iran_pct__danger_dominant",
-        "size": 1551,
-        "size_fraction": 0.07755,
+        "size": 1468,
+        "size_fraction": 0.0734,
         "dominant_risk_level": "danger",
         "risk_level_distribution": {
-          "danger": 0.9787234042553191,
-          "warning": 0.02127659574468085
+          "danger": 1.0
         },
         "dominant_drivers": [
           {
             "feature": "upstream_reduction_iran_pct",
-            "z_score": 2.9374871119527026,
-            "mean": 46.90687298517086
+            "z_score": 3.093527693848792,
+            "mean": 48.16814713896458
           },
           {
             "feature": "upstream_total_cut_pct",
-            "z_score": 2.156666847246105,
-            "mean": 103.23804642166346
+            "z_score": 2.215660300221713,
+            "mean": 104.91042915531335
           },
           {
             "feature": "cut_x_low_storage",
-            "z_score": 2.0227589266778128,
-            "mean": 0.7312654378336556
-          },
-          {
-            "feature": "external_dependency_score",
-            "z_score": 1.476734802993334,
-            "mean": 0.8824760799484204
+            "z_score": 2.0584513720993667,
+            "mean": 0.7401061557765667
           },
           {
             "feature": "water_quality_index",
-            "z_score": -1.4765863087340576,
-            "mean": 36.68069632495165
+            "z_score": -1.5944527834293463,
+            "mean": 36.27678474114441
+          },
+          {
+            "feature": "external_dependency_score",
+            "z_score": 1.5869789997403132,
+            "mean": 0.8893655994550409
           }
         ],
         "top_scenario_types": {
-          "combined_crisis": 649,
+          "combined_crisis": 624,
           "upstream_shock": 483,
-          "extreme_drought": 411
+          "extreme_drought": 355
         },
         "region_distribution": {
-          "downstream": 0.5448098001289491,
-          "delta": 0.26047711154094133,
-          "midstream": 0.1947130883301096
+          "downstream": 0.5197547683923706,
+          "delta": 0.279291553133515,
+          "midstream": 0.20095367847411444
         },
         "top_governorates": {
-          "basra": 404,
-          "maysan": 403,
-          "wasit": 390,
-          "diyala": 302,
-          "dhi_qar": 29
+          "basra": 410,
+          "maysan": 371,
+          "wasit": 363,
+          "diyala": 295,
+          "dhi_qar": 17
         }
       },
       {
-        "cluster_id": 2,
-        "name": "high_tigris_flow_m3s__warning_dominant",
-        "size": 6661,
-        "size_fraction": 0.33305,
-        "dominant_risk_level": "warning",
+        "cluster_id": 1,
+        "name": "high_tigris_flow_m3s__danger_dominant",
+        "size": 5755,
+        "size_fraction": 0.28775,
+        "dominant_risk_level": "danger",
         "risk_level_distribution": {
-          "warning": 0.48371115448130914,
-          "danger": 0.282540159135265,
-          "safe": 0.2337486863834259
+          "danger": 0.6142484795829714,
+          "warning": 0.29765421372719375,
+          "safe": 0.08809730668983493
         },
         "dominant_drivers": [
           {
             "feature": "tigris_flow_m3s",
-            "z_score": 0.687999947978184,
-            "mean": 2032.286236300856
-          },
-          {
-            "feature": "upstream_reduction_turkey_pct",
-            "z_score": -0.6840074277200018,
-            "mean": 15.789963969373968
+            "z_score": 0.8305915865513573,
+            "mean": 2222.5053657688964
           },
           {
             "feature": "euphrates_flow_m3s",
-            "z_score": 0.6770934161221684,
-            "mean": 578.0239858880049
+            "z_score": 0.827274144716379,
+            "mean": 630.2926168549087
+          },
+          {
+            "feature": "upstream_reduction_turkey_pct",
+            "z_score": -0.8019379848120741,
+            "mean": 10.355551694178974
           },
           {
             "feature": "upstream_total_cut_pct",
-            "z_score": -0.6358573384655337,
-            "mean": 21.73189310914277
+            "z_score": -0.759697007927521,
+            "mean": 14.567303214596004
           },
           {
             "feature": "cut_x_low_storage",
-            "z_score": -0.6246836610694797,
-            "mean": 0.10970919208677377
+            "z_score": -0.7380608163945239,
+            "mean": 0.05906370337271937
           }
         ],
         "top_scenario_types": {
-          "normal": 2996,
-          "boundary": 1515,
-          "low_dam_storage": 1063
+          "normal": 3475,
+          "boundary": 1034,
+          "low_dam_storage": 711
         },
         "region_distribution": {
-          "downstream": 0.4440774658459691,
-          "midstream": 0.4335685332532653,
-          "upstream": 0.12235400090076565
+          "midstream": 0.4319721980886186,
+          "downstream": 0.3629887054735013,
+          "upstream": 0.15169417897480453,
+          "delta": 0.05334491746307558
         },
         "top_governorates": {
-          "dhi_qar": 630,
-          "diwaniyah": 595,
-          "muthanna": 583,
-          "wasit": 575,
-          "maysan": 575
+          "wasit": 490,
+          "salah_al_din": 475,
+          "babil": 466,
+          "kirkuk": 452,
+          "diwaniyah": 443
+        }
+      },
+      {
+        "cluster_id": 2,
+        "name": "low_supply_demand_ratio_raw__danger_dominant",
+        "size": 3331,
+        "size_fraction": 0.16655,
+        "dominant_risk_level": "danger",
+        "risk_level_distribution": {
+          "danger": 0.999699789852897,
+          "warning": 0.0003002101471029721
+        },
+        "dominant_drivers": [
+          {
+            "feature": "supply_demand_ratio_raw",
+            "z_score": -0.9755625552246451,
+            "mean": 0.420129573146327
+          },
+          {
+            "feature": "salinity_pressure",
+            "z_score": 0.8943210975644216,
+            "mean": 64.87357850495346
+          },
+          {
+            "feature": "water_quality_index",
+            "z_score": -0.8516072607640675,
+            "mean": 47.04067247072951
+          },
+          {
+            "feature": "temperature_c",
+            "z_score": 0.8125946965026201,
+            "mean": 31.947352146502553
+          },
+          {
+            "feature": "dam_fill_percent",
+            "z_score": -0.7275524513042518,
+            "mean": 31.380690483338334
+          }
+        ],
+        "top_scenario_types": {
+          "extreme_drought": 876,
+          "southern_salinity": 674,
+          "combined_crisis": 665
+        },
+        "region_distribution": {
+          "downstream": 0.5743020114079855,
+          "midstream": 0.3491444010807565,
+          "delta": 0.058240768537976585,
+          "upstream": 0.018312818973281297
+        },
+        "top_governorates": {
+          "dhi_qar": 541,
+          "muthanna": 530,
+          "diwaniyah": 449,
+          "najaf": 286,
+          "babil": 233
         }
       },
       {
         "cluster_id": 3,
-        "name": "high_rainfall_mm__safe_dominant",
-        "size": 3692,
-        "size_fraction": 0.1846,
-        "dominant_risk_level": "safe",
+        "name": "high_supply_mcm__danger_dominant",
+        "size": 1551,
+        "size_fraction": 0.07755,
+        "dominant_risk_level": "danger",
         "risk_level_distribution": {
-          "safe": 0.6413867822318526,
-          "warning": 0.31825568797399784,
-          "danger": 0.04035752979414951
+          "danger": 0.4571244358478401,
+          "safe": 0.27724049000644746,
+          "warning": 0.26563507414571247
         },
         "dominant_drivers": [
           {
-            "feature": "rainfall_mm",
-            "z_score": 1.562770647992431,
-            "mean": 514.3757123510293
+            "feature": "supply_mcm",
+            "z_score": 2.5995683719656344,
+            "mean": 4423.969297227594
           },
           {
-            "feature": "salinity_pressure",
-            "z_score": -1.3013773120373482,
-            "mean": 18.866901408450705
+            "feature": "demand_mcm",
+            "z_score": 2.3154439233200974,
+            "mean": 5355.2236943907155
           },
           {
-            "feature": "temperature_c",
-            "z_score": -1.1149957977715628,
-            "mean": 17.475994041170097
+            "feature": "population_pressure",
+            "z_score": 2.304418603570953,
+            "mean": 1.1353034171502256
           },
           {
-            "feature": "water_quality_index",
-            "z_score": 1.0387615026278876,
-            "mean": 72.71798754062839
+            "feature": "cut_x_low_storage",
+            "z_score": -0.5277416131162216,
+            "mean": 0.11028332851063831
           },
           {
-            "feature": "agriculture_pressure",
-            "z_score": -0.8462494695289797,
-            "mean": 0.391082502708559
+            "feature": "upstream_total_cut_pct",
+            "z_score": -0.5173819616721578,
+            "mean": 21.924906511927787
           }
         ],
         "top_scenario_types": {
-          "normal": 1932,
-          "boundary": 661,
-          "low_dam_storage": 457
+          "normal": 575,
+          "boundary": 400,
+          "southern_salinity": 204
         },
         "region_distribution": {
-          "upstream": 0.685807150595883,
-          "midstream": 0.30606717226435537,
-          "downstream": 0.008125677139761646
+          "midstream": 0.5577047066408769,
+          "upstream": 0.43649258542875563,
+          "delta": 0.005802707930367505
         },
         "top_governorates": {
-          "sulaymaniyah": 598,
-          "erbil": 598,
-          "duhok": 489,
-          "anbar": 442,
-          "nineveh": 405
+          "baghdad": 864,
+          "nineveh": 663,
+          "anbar": 14,
+          "basra": 9,
+          "babil": 1
         }
       },
       {
         "cluster_id": 4,
         "name": "low_tigris_flow_m3s__danger_dominant",
-        "size": 6021,
-        "size_fraction": 0.30105,
+        "size": 3907,
+        "size_fraction": 0.19535,
         "dominant_risk_level": "danger",
         "risk_level_distribution": {
-          "danger": 0.776283009466866,
-          "warning": 0.21258927088523502,
-          "safe": 0.01112771964789902
+          "danger": 0.9201433324801638,
+          "warning": 0.06833887893524443,
+          "safe": 0.011517788584591758
         },
         "dominant_drivers": [
           {
             "feature": "tigris_flow_m3s",
-            "z_score": -1.023994696764998,
-            "mean": 916.4107739578143
-          },
-          {
-            "feature": "euphrates_flow_m3s",
-            "z_score": -1.0164485862565211,
-            "mean": 282.403428001993
+            "z_score": -1.1043875420891112,
+            "mean": 899.2064320450474
           },
           {
             "feature": "upstream_reduction_turkey_pct",
-            "z_score": 1.0040343326499006,
-            "mean": 52.47476665005814
+            "z_score": 1.096103421382192,
+            "mean": 53.489744049142566
           },
           {
-            "feature": "supply_demand_ratio_raw",
-            "z_score": -0.7507815748996007,
-            "mean": 0.3361615742220601
+            "feature": "euphrates_flow_m3s",
+            "z_score": -1.0954924578580747,
+            "mean": 278.1088149475301
           },
           {
             "feature": "cut_x_low_storage",
-            "z_score": 0.7298571021354016,
-            "mean": 0.4277229897741239
+            "z_score": 0.7903611483539765,
+            "mean": 0.4312845888968518
+          },
+          {
+            "feature": "upstream_total_cut_pct",
+            "z_score": 0.784847230025631,
+            "mean": 61.46552085999488
           }
         ],
         "top_scenario_types": {
-          "extreme_drought": 1902,
-          "combined_crisis": 1858,
-          "upstream_shock": 1592
+          "combined_crisis": 1246,
+          "upstream_shock": 1155,
+          "extreme_drought": 1143
         },
         "region_distribution": {
-          "midstream": 0.4334828101644245,
-          "upstream": 0.327188174721807,
-          "downstream": 0.23932901511376847
+          "upstream": 0.5259790120296903,
+          "midstream": 0.4415152290760174,
+          "downstream": 0.032505758894292296
         },
         "top_governorates": {
-          "babil": 505,
-          "najaf": 458,
-          "anbar": 455,
-          "karbala": 452,
-          "dhi_qar": 452
+          "anbar": 432,
+          "sulaymaniyah": 416,
+          "duhok": 415,
+          "erbil": 407,
+          "nineveh": 385
         }
       },
       {
         "cluster_id": 5,
-        "name": "high_demand_mcm__warning_dominant",
-        "size": 1399,
-        "size_fraction": 0.06995,
-        "dominant_risk_level": "warning",
+        "name": "high_rainfall_mm__safe_dominant",
+        "size": 3988,
+        "size_fraction": 0.1994,
+        "dominant_risk_level": "safe",
         "risk_level_distribution": {
-          "warning": 0.4496068620443174,
-          "danger": 0.34238741958541813,
-          "safe": 0.20800571837026446
+          "safe": 0.59679037111334,
+          "warning": 0.272567703109328,
+          "danger": 0.130641925777332
         },
         "dominant_drivers": [
           {
-            "feature": "demand_mcm",
-            "z_score": 2.596353937292726,
-            "mean": 5935.717984274482
+            "feature": "rainfall_mm",
+            "z_score": 1.4716755791732945,
+            "mean": 565.5943079237712
           },
           {
-            "feature": "population_pressure",
-            "z_score": 2.426039632439692,
-            "mean": 1.160478270192995
+            "feature": "salinity_pressure",
+            "z_score": -1.253777744991846,
+            "mean": 15.62981444332999
           },
           {
-            "feature": "supply_mcm",
-            "z_score": 2.221267962946285,
-            "mean": 2762.8040028591854
+            "feature": "supply_demand_ratio_raw",
+            "z_score": 1.1121890674528099,
+            "mean": 1.0640734716116726
           },
           {
-            "feature": "cut_x_low_storage",
-            "z_score": -0.38413107012067665,
-            "mean": 0.16618519123659756
+            "feature": "temperature_c",
+            "z_score": -1.0792074073383138,
+            "mean": 16.96795636910732
           },
           {
-            "feature": "upstream_total_cut_pct",
-            "z_score": -0.3682271234941718,
-            "mean": 29.54328806290207
+            "feature": "water_quality_index",
+            "z_score": 0.9977055354228761,
+            "mean": 73.83735456369108
           }
         ],
         "top_scenario_types": {
-          "normal": 441,
-          "boundary": 329,
-          "southern_salinity": 186
+          "normal": 1623,
+          "boundary": 1560,
+          "low_dam_storage": 383
         },
         "region_distribution": {
-          "midstream": 0.684060042887777,
-          "upstream": 0.315939957112223
+          "upstream": 0.7196589769307924,
+          "midstream": 0.2790872617853561,
+          "downstream": 0.0012537612838515546
         },
         "top_governorates": {
-          "baghdad": 956,
-          "nineveh": 439,
-          "anbar": 3,
-          "babil": 1
+          "sulaymaniyah": 723,
+          "erbil": 705,
+          "duhok": 618,
+          "anbar": 527,
+          "nineveh": 297
         }
       }
     ]

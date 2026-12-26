@@ -115,18 +115,26 @@ is forced to learn the underlying physics rather than memorise a single
 threshold:
 
 ```
-criticality_score =  0.40 · deficit_term            (90-day deficit, capped)
+criticality_score =  0.40 · deficit_term            (90-day deficit ÷ 30 %, capped)
                    + 0.20 · storage_stress_index    (low dam fill)
                    + 0.20 · water_quality_stress    (quality drop + salinity)
-                   + 0.15 · supply_demand_term      (1 − supply/demand)
+                   + 0.15 · supply_demand_term      ((1 − supply/demand) ÷ 30 %, capped)
                    + 0.05 · external_dependency_term (× region vulnerability)
                    + 0.10 · summer_delta_bonus       (delta region in summer)
                    → clipped to [0, 1]
 
-risk_level =  danger   if criticality_score ≥ 0.62
-              warning  if criticality_score ≥ 0.35
+risk_level =  danger   if criticality_score ≥ 0.25
+              warning  if criticality_score ≥ 0.04
               safe     otherwise
 ```
+
+**Calibration.** Supply is anchored to each governorate's recorded supply, so calm
+conditions reproduce today's estimates and every scenario is a change from them.
+The 30 % scale sits just above the worst recorded shortage (29 %, Basra). The
+cut-offs were chosen so that present-day conditions give all 18 governorates the
+status in `governorates.json`. Those statuses are the project's own estimates, so
+this makes the system consistent; it does not validate it against real outcomes.
+The live what-if screen uses the same score and the same anchoring.
 
 A deliberate, documented choice in the code: this label is **NOT** routed through
 the legacy `classify_risk()` heuristic. The heuristic is retained only as a
@@ -350,11 +358,11 @@ guarantees and **no distributional assumptions**.
 
 | Target | Test R² | Test MAE | 5-fold CV RMSE |
 |--------|---------|----------|----------------|
-| `deficit_pct_30d` | 1.000 | 0.343 | 0.483 |
-| `deficit_pct_90d` | 0.999 | 0.605 | 0.836 |
-| `unmet_demand_mcm` | 0.999 | 19.0 MCM | 38.6 |
+| `deficit_pct_30d` | 1.000 | 0.339 | 0.487 |
+| `deficit_pct_90d` | 1.000 | 0.478 | 0.718 |
+| `unmet_demand_mcm` | 0.998 | 18.0 MCM | 40.1 |
 | `storage_stress_index` | 1.000 | 0.002 | 0.004 |
-| `criticality_score` | 0.997 | 0.008 | 0.010 |
+| `criticality_score` | 0.999 | 0.006 | 0.009 |
 
 > **Reading these numbers honestly:** the very high R² reflects that the model is
 > approximating a *deterministic simulator*, not noisy reality. This is expected
@@ -375,8 +383,10 @@ model optimised on) fits a `CalibratedClassifierCV(method="isotonic",
 cv="prefit")`. The system measures **Expected Calibration Error (ECE)** via a
 10-bin top-class reliability diagram:
 
-- ECE (raw): **0.0136**
-- ECE (isotonic-calibrated): **0.0045** → a 3× improvement.
+- ECE (raw): **0.0026**
+- ECE (isotonic-calibrated): **0.0047**
+
+Both are small. In this version the isotonic step did not improve on the raw model.
 
 A calibrated confidence of 0.8 therefore really does mean ~80 % empirical
 accuracy — essential for a decision-support tool.
@@ -385,16 +395,17 @@ accuracy — essential for a decision-support tool.
 
 | Metric (test, n=4000) | Value |
 |------------------------|-------|
-| Accuracy | **97.35 %** |
-| Balanced accuracy | 97.30 % |
-| Macro-F1 | 0.9735 |
-| 5-fold CV accuracy | 97.7 % ± 0.29 % |
+| Accuracy | **98.7 %** |
+| Balanced accuracy | 98.0 % |
+| Macro-F1 | 0.981 |
+| 5-fold CV accuracy | 99.1 % ± 0.16 % |
 
-Per-class (precision / recall / F1): `safe` 0.985 / 0.977 / 0.981 · `warning`
-0.958 / 0.961 / 0.960 · `danger` 0.979 / 0.981 / 0.980.
+Per-class (precision / recall / F1): `safe` 0.984 / 0.985 / 0.984 · `warning`
+0.965 / 0.961 / 0.963 · `danger` 0.994 / 0.995 / 0.994. About two thirds of the
+scenarios are `danger`, so balanced accuracy is the fairer figure.
 
-Top features by importance: `supply_demand_ratio_raw`, `region_delta`,
-`dam_fill_percent`, `season_3` (summer), `cut_x_low_storage`, `rainfall_mm` —
+Top features by importance: `region_downstream`, `supply_demand_ratio_raw`,
+`supply_demand_gap_mcm`, `dam_fill_percent`, `cut_x_low_storage`, `salinity_pressure` —
 all physically sensible.
 
 ### 4.3 Demand, water-quality, and drought models
@@ -438,7 +449,7 @@ mitigation levers** — each a deterministic transform of a scenario:
 target is recorded as `Δcriticality = criticality_baseline − criticality_action`
 (positive = improvement). This produces a **(scenario × action) cross-product of
 ~200 000 training rows**. A single XGBoost regressor learns *(scenario, action) →
-expected criticality reduction* (test R² ≈ 0.991, MAE ≈ 0.0024). At inference the
+expected criticality reduction* (test R² ≈ 0.992, MAE ≈ 0.0033). At inference the
 model scores the whole catalog and returns the **top-k ranked actions**, each
 with its predicted Δ — turning the recommender into an operational planner, not
 an abstract knob.
@@ -450,15 +461,15 @@ an abstract knob.
 A standardised **KMeans (k=6)** discovers recurring risk profiles. Each cluster
 is auto-named from its dominant z-scored drivers, yielding interpretable labels:
 
-- `high_external_dependency_score__safe_dominant`
-- `high_upstream_reduction_iran_pct__danger_dominant`
-- `high_tigris_flow_m3s__warning_dominant`
 - `high_rainfall_mm__safe_dominant`
+- `high_supply_mcm__danger_dominant`
+- `high_tigris_flow_m3s__danger_dominant`
+- `high_upstream_reduction_iran_pct__danger_dominant`
+- `low_supply_demand_ratio_raw__danger_dominant`
 - `low_tigris_flow_m3s__danger_dominant`
-- `high_demand_mcm__warning_dominant`
 
-Cluster validity on the holdout set: silhouette 0.244, Calinski-Harabasz 1051.8,
-Davies-Bouldin 1.24. A governorate's live state is projected into a cluster so
+Cluster validity on the holdout set: silhouette 0.219, Calinski-Harabasz 1230.5,
+Davies-Bouldin 1.47. A governorate's live state is projected into a cluster so
 the assistant can say "this situation resembles the *low-Tigris-flow, danger-
 dominant* profile".
 
@@ -469,7 +480,7 @@ dominant* profile".
 A **union ensemble** of `IsolationForest` and `LocalOutlierFactor`
 (contamination 0.05) flags states that are statistically unusual. A state is
 anomalous if *either* detector fires (union rule). Measured test flag rates:
-IsolationForest 4.5 %, LOF 5.2 %, **union 9.4 %**, both-agree 0.26 %. Each flag
+IsolationForest 3.4 %, LOF 5.4 %, **union 8.6 %**, both-agree 0.26 %. Each flag
 ships with a **per-feature z-score contribution** ("unusual: high salinity, low
 tigris_flow"), so the anomaly is explainable rather than a black-box alarm.
 
@@ -494,7 +505,7 @@ inference**), runs the model, and embeds the contract metadata on every reply:
 ```json
 "model_metadata": {
   "model_name": "nahrain_digital_twin_risk_v2",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "water_balance_simulation",
   "validated_on_real_world_data": false,
@@ -530,22 +541,23 @@ scenario shapes.
 
 ### 5.4 Honest baseline comparison
 The classifier is benchmarked against the legacy heuristic `classify_risk()` on
-every holdout. The contrast is stark and illuminating:
+every holdout:
 
-| Holdout group | ML accuracy | Heuristic baseline |
-|---------------|-------------|--------------------|
-| `normal` | 98.3 % | **32.2 %** |
-| `extreme_drought` | 99.0 % | 80.2 % |
-| `upstream_shock` | 97.5 % | 66.8 % |
-| `southern_salinity` | 95.5 % | 71.8 % |
-| `boundary` | 96.8 % | 65.0 % |
-| `stress_unseen_combined_crisis` | 99.5 %* | 99.3 % |
+| Holdout group | `danger` rows | ML accuracy | ML balanced | Heuristic baseline |
+|---------------|--------------:|------------:|------------:|-------------------:|
+| `normal` | 38 % | 98.3 % | 98.2 % | 42.5 % |
+| `boundary` | 57 % | 98.7 % | 98.4 % | 30.2 % |
+| `upstream_shock` | 86 % | 100 % | 100 % | 50.5 % |
+| `stress_sudden_upstream_shock` | 87 % | 99.5 % | 99.3 % | 53.5 % |
+| `southern_salinity` | 88 % | 99.7 % | 98.8 % | 41.8 % |
+| `low_dam_storage` | 89 % | 99.2 % | 92.1 % | 48.5 % |
+| `extreme_drought` | 98 % | 99.7 % | 92.9 % | 70.0 % |
+| `stress_unseen_combined_crisis` | 100 % | 100 % | 100 % | 88.7 % |
 
-The model dramatically beats the heuristic on balanced scenarios. The report is
-also candid where the model is *weaker*: on heavily imbalanced stress groups
-(e.g. `stress_unseen_combined_crisis`, where 596/600 rows are `danger`), raw
-accuracy is inflated and **balanced accuracy drops to ~0.75** — a fact surfaced
-explicitly in the model card, not hidden.
+Two cautions. The harsh groups are almost entirely `danger`, so their scores say
+little: always answering `danger` would score 100 % on the last row. And the
+heuristic's cut-offs were not recalibrated with the simulator, which makes it a weak
+baseline. `normal` and `boundary` are the informative rows.
 
 ### 5.5 Calibration and conformal uncertainty
 Isotonic calibration (classifier) and split-conformal intervals (regressors)

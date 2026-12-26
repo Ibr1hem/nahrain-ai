@@ -1,267 +1,267 @@
 {
   "model_name": "nahrain_demand_forecaster",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "water_balance_simulation",
   "validated_on_real_world_data": false,
   "validation_method": "scenario_holdout",
   "scenario_scope": "synthetic_digital_twin",
-  "generated_at": "2026-12-26T16:34:24",
+  "generated_at": "2026-12-26T17:51:57",
   "purpose": "Predict 30-day and 90-day demand_mcm and a categorical demand-pressure tier (low/medium/high/critical).",
   "intended_use": "What-if demand triage inside the digital twin.",
-  "trained_on": "2026-12-26T16:32:22",
+  "trained_on": "2026-12-26T17:50:20",
   "training_samples": 20000,
   "performance": {
     "regressors": {
       "demand_mcm_30d": {
         "train": {
-          "mae": 14.626140604419813,
-          "rmse": 25.318090338424074,
-          "r2": 0.9996868787813883
+          "mae": 13.726561425810747,
+          "rmse": 23.939365630259296,
+          "r2": 0.9997061979026752
         },
         "val": {
-          "mae": 17.50449741492628,
-          "rmse": 39.49065153868211,
-          "r2": 0.9992132267356624
+          "mae": 16.583308418103158,
+          "rmse": 39.30032542352288,
+          "r2": 0.9991907010283465
         },
         "test": {
-          "mae": 16.99019156478274,
-          "rmse": 35.14792579419661,
-          "r2": 0.9993920966433963
+          "mae": 16.648806675160216,
+          "rmse": 40.5824745145317,
+          "r2": 0.9991424089114621
         },
         "cross_validation": {
-          "cv_rmse_mean": 37.827704020893464,
-          "cv_rmse_std": 2.4307492489053892,
-          "cv_mae_mean": 17.37551621031299,
-          "cv_mae_std": 0.5833368947999372
+          "cv_rmse_mean": 38.91608785441078,
+          "cv_rmse_std": 3.24046310563212,
+          "cv_mae_mean": 16.99965138017499,
+          "cv_mae_std": 0.6805827159396888
         },
         "scenario_holdouts": {
           "boundary": {
-            "mae": 16.792993207725893,
-            "rmse": 30.117499984962695,
-            "r2": 0.9994909541659913
+            "mae": 16.543358548556007,
+            "rmse": 31.957124680562163,
+            "r2": 0.9994268682814132
           },
           "combined_crisis": {
-            "mae": 19.476297039617457,
-            "rmse": 50.94316830640321,
-            "r2": 0.9989606999466845
+            "mae": 23.437652786793432,
+            "rmse": 68.69703511038296,
+            "r2": 0.9981100729801166
           },
           "extreme_drought": {
-            "mae": 19.245636973513093,
-            "rmse": 41.03838409396635,
-            "r2": 0.9991658472040701
+            "mae": 17.729793555806435,
+            "rmse": 39.43113014624346,
+            "r2": 0.9992299063268044
           },
           "low_dam_storage": {
-            "mae": 17.248464888866383,
-            "rmse": 32.87888038314828,
-            "r2": 0.9993532609463049
+            "mae": 16.214006473120065,
+            "rmse": 32.031907961489345,
+            "r2": 0.9993861522584746
           },
           "normal": {
-            "mae": 17.547177475414927,
-            "rmse": 30.491292589210776,
-            "r2": 0.9995474466466372
+            "mae": 17.082013919511603,
+            "rmse": 34.241194927731996,
+            "r2": 0.9994292893978992
           },
           "southern_salinity": {
-            "mae": 18.53409940994472,
-            "rmse": 50.53639203976174,
-            "r2": 0.9988380984483967
+            "mae": 19.303017555280316,
+            "rmse": 50.36566514060599,
+            "r2": 0.9988459356828475
           },
           "stress_extreme_low_rain_high_demand": {
-            "mae": 200.87658684938376,
-            "rmse": 353.16659366194915,
-            "r2": 0.9635345452199076
+            "mae": 196.38281081905046,
+            "rmse": 366.82652290842555,
+            "r2": 0.9606591390822171
           },
           "stress_high_demand_low_dam": {
-            "mae": 228.73002590367565,
-            "rmse": 375.2539543797775,
-            "r2": 0.965336348972559
+            "mae": 238.96533328284423,
+            "rmse": 411.5950220105328,
+            "r2": 0.9582973189919267
           },
           "stress_high_salinity_low_flow": {
-            "mae": 15.24525193929323,
-            "rmse": 25.431434321061246,
-            "r2": 0.999586502457099
+            "mae": 14.627696796199643,
+            "rmse": 23.21811734289634,
+            "r2": 0.9996553444891649
           },
           "stress_sudden_upstream_shock": {
-            "mae": 15.439595374248324,
-            "rmse": 24.640653196974192,
-            "r2": 0.9996430235637994
+            "mae": 17.336004842569213,
+            "rmse": 44.32634522409842,
+            "r2": 0.9988447952500736
           },
           "stress_unseen_combined_crisis": {
-            "mae": 18.29353239152132,
-            "rmse": 43.15851354419511,
-            "r2": 0.9989321097570111
+            "mae": 17.331555569682514,
+            "rmse": 41.87483664072389,
+            "r2": 0.9989946902066057
           },
           "upstream_shock": {
-            "mae": 16.686749570223693,
-            "rmse": 37.910284800678056,
-            "r2": 0.9992058031259727
+            "mae": 16.77092260927002,
+            "rmse": 33.335394096548136,
+            "r2": 0.9993859195563983
           }
         },
         "overfit_underfit_flags": {
-          "overfit": false,
+          "overfit": true,
           "underfit": false,
-          "train_test_gap": 9.829835455772535
+          "train_test_gap": 16.6431088842724
         },
         "top_features": [
           {
             "feature": "demand_mcm",
-            "importance": 0.5294222831726074
+            "importance": 0.5058045387268066
           },
           {
             "feature": "population_pressure",
-            "importance": 0.0900232270359993
+            "importance": 0.0909753292798996
           },
           {
             "feature": "season",
-            "importance": 0.08309263736009598
+            "importance": 0.08700257539749146
           },
           {
             "feature": "season_3",
-            "importance": 0.06759437173604965
-          },
-          {
-            "feature": "region_delta",
-            "importance": 0.058170516043901443
-          },
-          {
-            "feature": "region_downstream",
-            "importance": 0.05176708102226257
+            "importance": 0.07131581753492355
           },
           {
             "feature": "season_2",
-            "importance": 0.049160320311784744
+            "importance": 0.06143524870276451
           },
           {
-            "feature": "pressure_load",
-            "importance": 0.028483040630817413
+            "feature": "region_delta",
+            "importance": 0.050149865448474884
+          },
+          {
+            "feature": "region_downstream",
+            "importance": 0.048973940312862396
+          },
+          {
+            "feature": "region_midstream",
+            "importance": 0.02839372307062149
           }
         ],
-        "best_iteration": 484
+        "best_iteration": 498
       },
       "demand_mcm_90d": {
         "train": {
-          "mae": 17.189170019959256,
-          "rmse": 29.31408886031105,
-          "r2": 0.9996101229145075
+          "mae": 17.637093576658412,
+          "rmse": 29.58147703062714,
+          "r2": 0.9995984564548522
         },
         "val": {
-          "mae": 20.759535680967332,
-          "rmse": 40.45185839072285,
-          "r2": 0.9992235668066479
+          "mae": 20.593345343070634,
+          "rmse": 38.45003382024522,
+          "r2": 0.9993082263270545
         },
         "test": {
-          "mae": 20.105655763624892,
-          "rmse": 37.662449392536985,
-          "r2": 0.9993527036690478
+          "mae": 20.58937617030178,
+          "rmse": 37.7525923251569,
+          "r2": 0.9993499786934714
         },
         "cross_validation": {
-          "cv_rmse_mean": 39.667580784850124,
-          "cv_rmse_std": 1.6881211556093867,
-          "cv_mae_mean": 20.468062582587255,
-          "cv_mae_std": 0.6600137206858209
+          "cv_rmse_mean": 39.265406385142946,
+          "cv_rmse_std": 1.462491568669522,
+          "cv_mae_mean": 20.56740628624183,
+          "cv_mae_std": 0.532126496474294
         },
         "scenario_holdouts": {
           "boundary": {
-            "mae": 21.102719724116238,
-            "rmse": 34.58465706204709,
-            "r2": 0.9994275279377348
+            "mae": 21.202921387604018,
+            "rmse": 35.78942539397495,
+            "r2": 0.9993869487229848
           },
           "combined_crisis": {
-            "mae": 22.207139740905806,
-            "rmse": 51.65099240726062,
-            "r2": 0.998762103060091
+            "mae": 24.481309690080252,
+            "rmse": 57.11573003776011,
+            "r2": 0.9984863041750308
           },
           "extreme_drought": {
-            "mae": 21.12837487556379,
-            "rmse": 41.56078521578934,
-            "r2": 0.9991590419054968
+            "mae": 21.596291667376995,
+            "rmse": 41.208035597564006,
+            "r2": 0.9991732566869567
           },
           "low_dam_storage": {
-            "mae": 21.081640793144015,
-            "rmse": 40.39057709973879,
-            "r2": 0.9992003855817275
+            "mae": 20.80868239211752,
+            "rmse": 39.42752340261338,
+            "r2": 0.9992380622412755
           },
           "normal": {
-            "mae": 19.43163041793654,
-            "rmse": 32.016671109586056,
-            "r2": 0.9995003691924976
+            "mae": 21.057001038279818,
+            "rmse": 36.0307686245149,
+            "r2": 0.9993672328664783
           },
           "southern_salinity": {
-            "mae": 21.0682354619107,
-            "rmse": 45.2694143980933,
-            "r2": 0.9990346993139383
+            "mae": 20.843742088408096,
+            "rmse": 40.87384588786564,
+            "r2": 0.9992130559283132
           },
           "stress_extreme_low_rain_high_demand": {
-            "mae": 368.2959651930646,
-            "rmse": 615.0832070406947,
-            "r2": 0.9076825474079568
+            "mae": 418.6730277663892,
+            "rmse": 656.2876423763914,
+            "r2": 0.8948995621431608
           },
           "stress_high_demand_low_dam": {
-            "mae": 394.3523129882852,
-            "rmse": 639.9557288943565,
-            "r2": 0.9060190615392726
+            "mae": 457.3919350182995,
+            "rmse": 697.3106590992962,
+            "r2": 0.888418415892865
           },
           "stress_high_salinity_low_flow": {
-            "mae": 18.39622831485074,
-            "rmse": 30.443136287950377,
-            "r2": 0.9993725799948036
+            "mae": 18.88906929987529,
+            "rmse": 32.074820831341256,
+            "r2": 0.9993035209517654
           },
           "stress_sudden_upstream_shock": {
-            "mae": 18.216541183368147,
-            "rmse": 33.97135096627427,
-            "r2": 0.9993433766416017
+            "mae": 20.055667398813384,
+            "rmse": 40.48932319021111,
+            "r2": 0.999067236107136
           },
           "stress_unseen_combined_crisis": {
-            "mae": 21.296478445807338,
-            "rmse": 44.78703931341098,
-            "r2": 0.9989007726190664
+            "mae": 21.70627040766765,
+            "rmse": 42.62360455819727,
+            "r2": 0.9990044039203185
           },
           "upstream_shock": {
-            "mae": 20.25585048380106,
-            "rmse": 39.50556238002928,
-            "r2": 0.999253888444443
+            "mae": 20.508986638566554,
+            "rmse": 37.89433012960916,
+            "r2": 0.9993135075934679
           }
         },
         "overfit_underfit_flags": {
           "overfit": false,
           "underfit": false,
-          "train_test_gap": 8.348360532225936
+          "train_test_gap": 8.171115294529756
         },
         "top_features": [
           {
             "feature": "season_2",
-            "importance": 0.2695542573928833
+            "importance": 0.24796266853809357
           },
           {
             "feature": "region_midstream",
-            "importance": 0.20464584231376648
+            "importance": 0.24433183670043945
           },
           {
             "feature": "population_pressure",
-            "importance": 0.17684994637966156
+            "importance": 0.16895663738250732
           },
           {
             "feature": "season",
-            "importance": 0.1237296462059021
+            "importance": 0.1265546828508377
           },
           {
             "feature": "demand_mcm",
-            "importance": 0.0855306088924408
+            "importance": 0.08008477091789246
           },
           {
             "feature": "region_downstream",
-            "importance": 0.037002988159656525
-          },
-          {
-            "feature": "region_delta",
-            "importance": 0.02819126658141613
+            "importance": 0.034102410078048706
           },
           {
             "feature": "season_4",
-            "importance": 0.0278532225638628
+            "importance": 0.031971897929906845
+          },
+          {
+            "feature": "region_delta",
+            "importance": 0.026318415999412537
           }
         ],
-        "best_iteration": 499
+        "best_iteration": 496
       }
     },
     "pressure_classifier": {
@@ -281,51 +281,51 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3001
+            "support": 3233
           },
           "medium": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 2902
+            "support": 2831
           },
           "high": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3006
+            "support": 3059
           },
           "critical": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3091
+            "support": 2877
           }
         },
         "confusion_matrix": [
           [
-            3001,
+            3233,
             0,
             0,
             0
           ],
           [
             0,
-            2902,
+            2831,
             0,
             0
           ],
           [
             0,
             0,
-            3006,
+            3059,
             0
           ],
           [
             0,
             0,
             0,
-            3091
+            2877
           ]
         ],
         "confusion_matrix_labels": [
@@ -339,25 +339,25 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 3001.0
+            "support": 3233.0
           },
           "medium": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 2902.0
+            "support": 2831.0
           },
           "high": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 3006.0
+            "support": 3059.0
           },
           "critical": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 3091.0
+            "support": 2877.0
           },
           "accuracy": 1.0,
           "macro avg": {
@@ -384,51 +384,51 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 1000
+            "support": 1078
           },
           "medium": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 967
+            "support": 943
           },
           "high": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 1002
+            "support": 1020
           },
           "critical": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 1031
+            "support": 959
           }
         },
         "confusion_matrix": [
           [
-            1000,
+            1078,
             0,
             0,
             0
           ],
           [
             0,
-            967,
+            943,
             0,
             0
           ],
           [
             0,
             0,
-            1002,
+            1020,
             0
           ],
           [
             0,
             0,
             0,
-            1031
+            959
           ]
         ],
         "confusion_matrix_labels": [
@@ -442,25 +442,25 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 1000.0
+            "support": 1078.0
           },
           "medium": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 967.0
+            "support": 943.0
           },
           "high": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 1002.0
+            "support": 1020.0
           },
           "critical": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 1031.0
+            "support": 959.0
           },
           "accuracy": 1.0,
           "macro avg": {
@@ -487,51 +487,51 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 1000
+            "support": 1078
           },
           "medium": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 968
+            "support": 943
           },
           "high": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 1002
+            "support": 1020
           },
           "critical": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 1030
+            "support": 959
           }
         },
         "confusion_matrix": [
           [
-            1000,
+            1078,
             0,
             0,
             0
           ],
           [
             0,
-            968,
+            943,
             0,
             0
           ],
           [
             0,
             0,
-            1002,
+            1020,
             0
           ],
           [
             0,
             0,
             0,
-            1030
+            959
           ]
         ],
         "confusion_matrix_labels": [
@@ -545,25 +545,25 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 1000.0
+            "support": 1078.0
           },
           "medium": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 968.0
+            "support": 943.0
           },
           "high": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 1002.0
+            "support": 1020.0
           },
           "critical": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 1030.0
+            "support": 959.0
           },
           "accuracy": 1.0,
           "macro avg": {
@@ -1905,35 +1905,35 @@
       "top_features": [
         {
           "feature": "season_2",
-          "importance": 0.24305583536624908
+          "importance": 0.24238787591457367
         },
         {
           "feature": "season_3",
-          "importance": 0.21552610397338867
+          "importance": 0.21418294310569763
         },
         {
           "feature": "season",
-          "importance": 0.2002398520708084
+          "importance": 0.20214460790157318
         },
         {
           "feature": "season_4",
-          "importance": 0.14629541337490082
+          "importance": 0.1445068120956421
         },
         {
           "feature": "season_1",
-          "importance": 0.08816598355770111
+          "importance": 0.08666829019784927
         },
         {
           "feature": "temperature_c",
-          "importance": 0.05388876795768738
+          "importance": 0.049578405916690826
         },
         {
           "feature": "region_upstream",
-          "importance": 0.02111390233039856
+          "importance": 0.036627866327762604
         },
         {
           "feature": "agriculture_pressure",
-          "importance": 0.012825487181544304
+          "importance": 0.015993986278772354
         }
       ]
     }

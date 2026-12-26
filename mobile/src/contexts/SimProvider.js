@@ -15,14 +15,15 @@ import { openSimulation } from '../api/client';
 
 const DEBOUNCE_MS = 250;
 
+// Today's conditions: no cuts, usual rain and demand, dams about 70% full.
 const DEFAULT_VALS = {
-  turkey: 40,
-  iran: 30,
-  rain: 60,
-  agri: 70,
-  dom: 65,
-  qual: 50,
-  dam: 45,
+  turkey: 0,
+  iran: 0,
+  rain: 50,
+  agri: 38,
+  dom: 37,
+  qual: 0,
+  dam: 43,
   turkeyOf: 0,
   iranOf: 0,
   rainOf: 0,
@@ -83,7 +84,7 @@ export function SimProvider({ children }) {
 
   // Debounced push whenever vals change.
   const params = React.useMemo(
-    () => ({ ...paramsFromSliders(vals), use_real_weather: true }),
+    () => paramsFromSliders(vals),
     [vals]
   );
 
