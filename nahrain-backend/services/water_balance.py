@@ -7,6 +7,7 @@ from config import (
     SEASON_FACTORS,
     IRAN_DEPENDENT_GOVS,
 )
+from .baseline_conditions import baseline_conditions_for
 from .risk_calculator import classify_risk, estimate_days_to_risk
 
 
@@ -14,8 +15,14 @@ from .risk_calculator import classify_risk, estimate_days_to_risk
 # intentionally NOT routed through classify_risk(): the goal is for the ML
 # model to learn the multi-factor physics, not memorize a single discrete
 # rule. classify_risk() is retained for baseline comparison only.
-RISK_BIN_WARNING = 0.35
-RISK_BIN_DANGER = 0.62
+#
+# The cut-offs are calibrated so that recorded present-day conditions give each
+# governorate the status in data/governorates.json. Those statuses are the
+# project's own estimates, so agreeing with them is not real-world validation.
+RISK_BIN_WARNING = 0.04
+RISK_BIN_DANGER = 0.25
+# Shortage that counts as the most severe. The worst recorded one is 29% (Basra).
+SEVERE_SHORTAGE_PCT = 30.0
 
 
 def _normalize_region(raw: str) -> str:
@@ -28,53 +35,74 @@ def _normalize_region(raw: str) -> str:
     return "midstream"
 
 
-def calculate_governorate_balance(
-    gov: dict[str, Any], params: dict[str, Any], season: int = 2
-) -> dict[str, Any]:
-    """Compute water balance for a single governorate."""
-    region = _normalize_region(gov.get("upstream_downstream", "midstream"))
-    vulnerability = REGION_VULNERABILITY[region]
+# Slider positions that mean "today": no cuts, usual rain, dams at 70%, spring.
+_NO_CHANGE: dict[str, float] = {
+    "turkey_reduction": 0,
+    "iran_reduction": 0,
+    "rainfall_change": 0,
+    "dam_fill_initial": 70,
+}
+_NO_CHANGE_SEASON = 2
 
-    tigris_factor = 1 - ((params["turkey_reduction"] - params.get("turkey_overflow", 0)) / 100) * vulnerability
-    euphrates_factor = 1 - ((params["turkey_reduction"] - params.get("turkey_overflow", 0)) / 100) * vulnerability
+
+def _what_if_supply_factor(
+    gov: dict[str, Any], params: dict[str, Any], season: int
+) -> float:
+    """Relative supply under the chosen what-if settings (unitless)."""
+    vulnerability = REGION_VULNERABILITY[
+        _normalize_region(gov.get("upstream_downstream", "midstream"))
+    ]
+    turkey_net = params["turkey_reduction"] - params.get("turkey_overflow", 0)
+    turkey_factor = 1 - (turkey_net / 100) * vulnerability
     rainfall_factor = 1 + (
         (params["rainfall_change"] + params.get("rainfall_overflow", 0) * 0.6) / 200
     )
 
-    iran_factor = 1.0
-    if gov["id"] in IRAN_DEPENDENT_GOVS:
-        iran_factor = 1 - (
-            (params["iran_reduction"] - params.get("iran_overflow", 0)) / 100
-        )
-
     sources = str(gov.get("main_water_sources", []))
-    depends_on_tigris = "Tigris" in sources
-    depends_on_euphrates = "Euphrates" in sources
+    river = 0.0
+    if "Tigris" in sources:
+        river += 0.4 * turkey_factor
+    if "Euphrates" in sources:
+        river += 0.4 * turkey_factor
+    if river == 0.0:
+        river = 0.4  # fed by tributaries, not by the two main rivers
 
-    supply_factor = 0.0
-    if depends_on_tigris:
-        supply_factor += 0.4 * tigris_factor * rainfall_factor
-    if depends_on_euphrates:
-        supply_factor += 0.4 * euphrates_factor * rainfall_factor
+    factor = river * rainfall_factor
+    factor += 0.15 * params.get("dam_fill_initial", 70) / 100
+    factor += 0.05 * SEASON_FACTORS[season]["rain"] * rainfall_factor
 
-    dam_fill = params.get("dam_fill_initial", 70) / 100
-    supply_factor += 0.15 * dam_fill
+    if gov["id"] in IRAN_DEPENDENT_GOVS:
+        iran_net = params["iran_reduction"] - params.get("iran_overflow", 0)
+        factor *= 1 - iran_net / 100
+    return max(0.05, factor)
 
+
+def calculate_governorate_balance(
+    gov: dict[str, Any], params: dict[str, Any], season: int = 2
+) -> dict[str, Any]:
+    """Compute water balance for a single governorate.
+
+    Settings are changes from today, so with no changes the result is the
+    governorate's recorded supply, demand and quality.
+    """
+    region = _normalize_region(gov.get("upstream_downstream", "midstream"))
+    vulnerability = REGION_VULNERABILITY[region]
+    today = baseline_conditions_for(gov)
     season_data = SEASON_FACTORS[season]
-    supply_factor += 0.05 * season_data["rain"] * rainfall_factor
 
-    supply_factor *= iran_factor
-    supply_factor = max(0.4, supply_factor)
-
-    base_demand = gov["estimated_demand_mcm_year"]
-    actual_demand = base_demand * season_data["demand"] * (1 + params["demand_change"] / 100)
-    actual_supply = base_demand * 1.8 * supply_factor
+    actual_demand = (
+        today["demand_mcm"] * season_data["demand"] * (1 + params["demand_change"] / 100)
+    )
+    actual_supply = (
+        today["supply_mcm"]
+        * _what_if_supply_factor(gov, params, season)
+        / _what_if_supply_factor(gov, _NO_CHANGE, _NO_CHANGE_SEASON)
+    )
 
     deficit = max(0.0, actual_demand - actual_supply)
     deficit_pct = (deficit / actual_demand) * 100 if actual_demand > 0 else 0
 
-    base_quality = {"upstream": 80, "midstream": 65, "downstream": 50, "delta": 35}
-    quality = base_quality[region]
+    quality = int(today["water_quality_index"])
     quality -= int(params["turkey_reduction"] * 0.3 * vulnerability)
     overflow_stress = (
         params.get("turkey_overflow", 0) * (0.5 if region in {"upstream", "midstream"} else 0.2)
@@ -86,7 +114,25 @@ def calculate_governorate_balance(
     quality += int(params.get("quality_change", 0))
     quality = max(10, min(100, quality))
 
-    status = classify_risk(deficit_pct, quality, region, season, dam_fill)
+    # Same calibrated score as the trained model, so both screens agree.
+    dam_change = params.get("dam_fill_initial", 70) - _NO_CHANGE["dam_fill_initial"]
+    status = simulate_scenario(
+        {
+            **today,
+            "season": season,
+            "demand_mcm": actual_demand,
+            "supply_mcm": actual_supply,
+            "water_quality_index": quality,
+            "rainfall_mm": today["rainfall_mm"] * (1 + params["rainfall_change"] / 100),
+            "dam_fill_percent": max(0.0, min(100.0, today["dam_fill_percent"] + dam_change)),
+            "upstream_reduction_turkey_pct": min(
+                100.0, today["turkey_import_reduction_pct"] + params["turkey_reduction"]
+            ),
+            "upstream_reduction_iran_pct": min(
+                100.0, today["iran_import_reduction_pct"] + params["iran_reduction"]
+            ),
+        }
+    )["risk_level"]
     # Overflow can create flood hazard even if deficit isn't severe yet.
     if overflow_stress > 35 and region in {"upstream", "midstream"} and deficit_pct < 25 and status == "safe":
         status = "warning"
@@ -230,8 +276,8 @@ def simulate_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
     supply_demand_ratio = float(max(0.0, min(2.0, supply / demand)))
 
     # --- composite criticality (0..1) ----------------------------------
-    deficit_term = min(1.0, deficit_pct_90d / 60.0)
-    sdr_term = max(0.0, min(1.0, (1.0 - supply_demand_ratio) / 0.6))
+    deficit_term = min(1.0, deficit_pct_90d / SEVERE_SHORTAGE_PCT)
+    sdr_term = max(0.0, min(1.0, (1.0 - supply_demand_ratio) / (SEVERE_SHORTAGE_PCT / 100.0)))
     ext_term = max(0.0, min(1.0, (ext_dep - 0.4) / 0.6)) * vulnerability
     season_summer_term = 0.10 if season == 3 and region in {"downstream", "delta"} else 0.0
 

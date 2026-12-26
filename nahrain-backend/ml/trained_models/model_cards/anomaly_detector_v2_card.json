@@ -1,30 +1,30 @@
 {
   "model_name": "nahrain_anomaly_detector_v2",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "unsupervised over scenario_generator (synthetic) outputs",
   "validated_on_real_world_data": false,
   "validation_method": "per-archetype anomaly rate sanity check on holdouts",
   "scenario_scope": "synthetic_digital_twin",
-  "generated_at": "2026-12-26T16:34:24",
+  "generated_at": "2026-12-26T17:51:57",
   "purpose": "Flag scenarios that fall outside the synthetic training distribution.",
   "intended_use": "Triage whether an input would surprise the simulator.",
-  "trained_on": "2026-12-26T16:34:18",
+  "trained_on": "2026-12-26T17:51:51",
   "training_samples": 4538,
   "performance": {
     "test_rates": {
-      "iforest_rate": 0.044933920704845816,
-      "lof_rate": 0.051982378854625554,
-      "union_rate": 0.09427312775330396,
+      "iforest_rate": 0.03436123348017621,
+      "lof_rate": 0.053744493392070485,
+      "union_rate": 0.08546255506607929,
       "both_agree_rate": 0.0026431718061674008
     },
     "scenario_holdout_rates": {
       "boundary": {
         "n": 600,
-        "iforest_rate": 0.835,
-        "lof_rate": 0.975,
-        "union_rate": 0.975,
-        "both_agree_rate": 0.835
+        "iforest_rate": 0.28833333333333333,
+        "lof_rate": 0.6266666666666667,
+        "union_rate": 0.6466666666666666,
+        "both_agree_rate": 0.2683333333333333
       },
       "combined_crisis": {
         "n": 600,
@@ -42,38 +42,38 @@
       },
       "low_dam_storage": {
         "n": 600,
-        "iforest_rate": 0.73,
+        "iforest_rate": 0.7566666666666667,
         "lof_rate": 0.99,
         "union_rate": 0.99,
-        "both_agree_rate": 0.73
+        "both_agree_rate": 0.7566666666666667
       },
       "normal": {
         "n": 600,
-        "iforest_rate": 0.06166666666666667,
+        "iforest_rate": 0.058333333333333334,
         "lof_rate": 0.06166666666666667,
-        "union_rate": 0.11666666666666667,
-        "both_agree_rate": 0.006666666666666667
+        "union_rate": 0.11,
+        "both_agree_rate": 0.01
       },
       "southern_salinity": {
         "n": 600,
-        "iforest_rate": 0.9633333333333334,
+        "iforest_rate": 0.9783333333333334,
         "lof_rate": 1.0,
         "union_rate": 1.0,
-        "both_agree_rate": 0.9633333333333334
+        "both_agree_rate": 0.9783333333333334
       },
       "stress_extreme_low_rain_high_demand": {
         "n": 600,
-        "iforest_rate": 0.985,
+        "iforest_rate": 0.9933333333333333,
         "lof_rate": 1.0,
         "union_rate": 1.0,
-        "both_agree_rate": 0.985
+        "both_agree_rate": 0.9933333333333333
       },
       "stress_high_demand_low_dam": {
         "n": 600,
-        "iforest_rate": 0.9883333333333333,
+        "iforest_rate": 0.9933333333333333,
         "lof_rate": 1.0,
         "union_rate": 1.0,
-        "both_agree_rate": 0.9883333333333333
+        "both_agree_rate": 0.9933333333333333
       },
       "stress_high_salinity_low_flow": {
         "n": 600,
@@ -98,10 +98,10 @@
       },
       "upstream_shock": {
         "n": 600,
-        "iforest_rate": 0.9966666666666667,
+        "iforest_rate": 1.0,
         "lof_rate": 1.0,
         "union_rate": 1.0,
-        "both_agree_rate": 0.9966666666666667
+        "both_agree_rate": 1.0
       }
     }
   },

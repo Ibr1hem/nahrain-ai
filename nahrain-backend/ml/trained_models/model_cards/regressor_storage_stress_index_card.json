@@ -1,12 +1,12 @@
 {
   "model_name": "nahrain_digital_twin_regressor_storage_stress_index",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "water_balance_simulation",
   "validated_on_real_world_data": false,
   "validation_method": "scenario_holdout",
   "scenario_scope": "synthetic_digital_twin",
-  "generated_at": "2026-12-26T16:34:24",
+  "generated_at": "2026-12-26T17:51:57",
   "purpose": "Predict the simulator output `storage_stress_index` from the same scenario inputs the classifier consumes, providing continuous-valued context for the risk tier.",
   "target": "storage_stress_index",
   "model_family": "XGBoostRegressor",
@@ -49,95 +49,95 @@
   "model_stage": "pre_simulation",
   "performance": {
     "train": {
-      "mae": 0.002165314284314707,
-      "rmse": 0.003379345572911131,
-      "r2": 0.9998633368336542
+      "mae": 0.002096412060296238,
+      "rmse": 0.0033230081174167704,
+      "r2": 0.9998745936395098
     },
     "val": {
-      "mae": 0.002443117698271592,
-      "rmse": 0.003880742950656668,
-      "r2": 0.9998228831471843
+      "mae": 0.0023766803484311927,
+      "rmse": 0.003814990488224846,
+      "r2": 0.9998374984784328
     },
     "test": {
-      "mae": 0.0024215620313681355,
-      "rmse": 0.003928544130743492,
-      "r2": 0.999816279667649
+      "mae": 0.002381261977130991,
+      "rmse": 0.0038779255134647216,
+      "r2": 0.9998303999169132
     },
     "cross_validation": {
-      "cv_rmse_mean": 0.0035502118652938875,
-      "cv_rmse_std": 0.00019125145195834185,
-      "cv_mae_mean": 0.002239685958501301,
-      "cv_mae_std": 7.619500311469992e-05
+      "cv_rmse_mean": 0.0036328944159761227,
+      "cv_rmse_std": 0.0001252365138769054,
+      "cv_mae_mean": 0.002248016983344041,
+      "cv_mae_std": 3.2476809127181894e-05
     },
     "scenario_holdouts": {
       "boundary": {
-        "mae": 0.0023977220249855502,
-        "rmse": 0.003123724296933709,
-        "r2": 0.999612111883547
+        "mae": 0.0020714374729449586,
+        "rmse": 0.003122795917563911,
+        "r2": 0.9991341361495447
       },
       "combined_crisis": {
-        "mae": 0.002675060759385426,
-        "rmse": 0.0034847713186756083,
-        "r2": 0.9987499810227264
+        "mae": 0.002406727836926778,
+        "rmse": 0.003133085230897612,
+        "r2": 0.9989895555151277
       },
       "extreme_drought": {
-        "mae": 0.003526787118911743,
-        "rmse": 0.004700534386228573,
-        "r2": 0.9976207823114347
+        "mae": 0.003089934092521666,
+        "rmse": 0.004076960580661768,
+        "r2": 0.9982101660706989
       },
       "low_dam_storage": {
-        "mae": 0.004396373557786146,
-        "rmse": 0.006818307830981318,
-        "r2": 0.9992021713470746
+        "mae": 0.004389162882804869,
+        "rmse": 0.006602622375307259,
+        "r2": 0.9992518488660651
       },
       "normal": {
-        "mae": 0.0005896505603985316,
-        "rmse": 0.0010903525544099595,
-        "r2": 0.996677909618893
+        "mae": 0.0006207742906795004,
+        "rmse": 0.0011270425499999117,
+        "r2": 0.9964505735756202
       },
       "southern_salinity": {
-        "mae": 0.002248154449043951,
-        "rmse": 0.0029347542234302772,
-        "r2": 0.9995888111859348
+        "mae": 0.0034008716560807077,
+        "rmse": 0.004391330676765646,
+        "r2": 0.9990793594442342
       },
       "stress_extreme_low_rain_high_demand": {
-        "mae": 0.003978365547782548,
-        "rmse": 0.0049374676231945976,
-        "r2": 0.9986375495820317
+        "mae": 0.005948415224877807,
+        "rmse": 0.007584037848163116,
+        "r2": 0.9967855019383698
       },
       "stress_high_demand_low_dam": {
-        "mae": 0.008336942964235941,
-        "rmse": 0.014101801566941635,
-        "r2": 0.9689614159414837
+        "mae": 0.008134313272317251,
+        "rmse": 0.014010385183990887,
+        "r2": 0.9693625332158026
       },
       "stress_high_salinity_low_flow": {
-        "mae": 0.004846794430712859,
-        "rmse": 0.006719874655411276,
-        "r2": 0.9978877205266363
+        "mae": 0.0057138016476233795,
+        "rmse": 0.007253627255742368,
+        "r2": 0.9975388419542353
       },
       "stress_sudden_upstream_shock": {
-        "mae": 0.013179344205632007,
-        "rmse": 0.018172963201588923,
-        "r2": 0.9712406238917306
+        "mae": 0.01603512254220298,
+        "rmse": 0.01920721001687282,
+        "r2": 0.9678740087848174
       },
       "stress_unseen_combined_crisis": {
-        "mae": 0.006454934938271841,
-        "rmse": 0.012326861522716047,
-        "r2": 0.9721156977114724
+        "mae": 0.006141020737489065,
+        "rmse": 0.011925986246606316,
+        "r2": 0.9738998287987444
       },
       "upstream_shock": {
-        "mae": 0.004099682484629571,
-        "rmse": 0.005514504519212847,
-        "r2": 0.9989192536188175
+        "mae": 0.0044055695297094835,
+        "rmse": 0.0059160040532557755,
+        "r2": 0.9987561508268256
       }
     }
   },
   "conformal_prediction_intervals": {
     "calibration_set_size": 1998,
-    "abs_residual_q50": 0.001599640750885034,
-    "abs_residual_q80": 0.003986754209995261,
-    "abs_residual_q90": 0.005929407916069039,
-    "abs_residual_q95": 0.007753453078269956
+    "abs_residual_q50": 0.0013492529153823762,
+    "abs_residual_q80": 0.0038283704566955735,
+    "abs_residual_q90": 0.005568815383911107,
+    "abs_residual_q95": 0.007464387297704836
   },
   "intended_use": "Supply a point estimate of `storage_stress_index` for synthetic-twin what-if analysis, alongside split-conformal 80%/90% prediction intervals for honest uncertainty reporting.",
   "known_limitations": [

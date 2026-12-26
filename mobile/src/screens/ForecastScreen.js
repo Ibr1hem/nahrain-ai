@@ -6,6 +6,7 @@
 // the classifier's top_contributing_factors block (already in the response).
 
 import React from 'react';
+import { RISK_DANGER } from '../config/risk';
 import { View, ScrollView, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import T from '../components/T';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -81,7 +82,7 @@ function estimateDaysToRisk(p) {
   const risk = p.risk_level;
   if (risk === 'danger') return 0;
   const c0 = p.predicted_outcomes?.criticality_score ?? 0;
-  const target = 0.62; // composite criticality threshold for danger
+  const target = RISK_DANGER;
   if (c0 >= target) return 0;
   // We don't have a separate 60d point; interpolate criticality linearly
   // between "now" (c0) and the 90d-horizon mid-band.

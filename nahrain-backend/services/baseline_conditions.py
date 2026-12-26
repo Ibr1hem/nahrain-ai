@@ -43,10 +43,14 @@ def _normalize_region(raw: str | None) -> str:
     return base if base in {"upstream", "midstream", "downstream", "delta"} else "midstream"
 
 
-# Live tigris/euphrates carrying capacity expressed at each governorate's
-# point on the river — upstream stations see more flow than the delta.
-_REGION_TIGRIS_FRACTION = {"upstream": 1.0, "midstream": 0.85, "downstream": 0.70, "delta": 0.55}
-_REGION_EUPHRATES_FRACTION = {"upstream": 1.0, "midstream": 0.80, "downstream": 0.65, "delta": 0.45}
+def external_dependency_score(
+    region: str, tigris: bool, euphrates: bool, iran: bool
+) -> float:
+    """How far a governorate depends on water from outside Iraq (0 to 1.2)."""
+    region_term = {"upstream": -0.1, "midstream": 0.0, "downstream": 0.15, "delta": 0.25}
+    return min(1.2, 0.45 * tigris + 0.35 * euphrates + 0.35 * iran + region_term[region])
+
+
 _BASE_TIGRIS = 2500.0
 _BASE_EUPHRATES = 700.0
 # Dam fill in calm conditions varies a bit by region (upstream reservoirs
@@ -64,10 +68,9 @@ def baseline_conditions_for(gov: dict[str, Any]) -> dict[str, Any]:
     the old `_conditions_for(gov)` helpers returned, with a few new fields the
     v2 schema introduced (temperature_c, salinity_pressure, etc.).
 
-    Supply is computed from the same supply_factor formula `scenario_generator`
-    uses (river dependency × iran factor + dam contribution + rainfall buffer),
-    so the (demand, supply) pair sits inside the training distribution. This
-    matters for the density-based anomaly detector.
+    Supply and demand are the governorate's own recorded estimates. The scenario
+    generator is anchored to the same figures, so these conditions sit inside
+    the training distribution.
     """
     gov_id = gov.get("id", "")
     region = _normalize_region(gov.get("upstream_downstream"))
@@ -82,26 +85,10 @@ def baseline_conditions_for(gov: dict[str, Any]) -> dict[str, Any]:
     rainfall = _REGION_RAINFALL_MM.get(region, 200.0)
     dam_fill = _REGION_DAM_FILL.get(region, 65.0)
 
-    # Mirror scenario_generator._draw_scenario supply construction so a
-    # density-based model sees this baseline as part of the normal cluster.
-    tigris_flow = _BASE_TIGRIS * (1 - turkey_cut / 100.0) * _REGION_TIGRIS_FRACTION.get(region, 0.8)
-    euphrates_flow = _BASE_EUPHRATES * (1 - turkey_cut / 110.0) * _REGION_EUPHRATES_FRACTION.get(region, 0.75)
-    river_supply = 0.0
-    if depends_tigris:
-        river_supply += 0.5 * (tigris_flow / _BASE_TIGRIS)
-    if depends_euphrates:
-        river_supply += 0.5 * (euphrates_flow / _BASE_EUPHRATES)
-    if not (depends_tigris or depends_euphrates):
-        river_supply = 0.5  # groundwater / tributary baseline
-    iran_term = 1 - (iran_cut / 100.0) if iran_dependent else 1.0
-    region_base_mm = _REGION_RAINFALL_MM.get(region, 200.0)
-    supply_factor = (
-        river_supply * iran_term
-        + 0.20 * (dam_fill / 100.0)
-        + 0.10 * (rainfall / max(1.0, region_base_mm))
-    )
-    supply_factor = max(0.15, min(1.4, supply_factor))
-    supply = demand * supply_factor * 0.95
+    # Same convention as ml.scenario_generator: full river flow less the cut.
+    tigris_flow = _BASE_TIGRIS * (1 - turkey_cut / 100.0)
+    euphrates_flow = _BASE_EUPHRATES * (1 - turkey_cut / 110.0)
+    supply = float(gov.get("estimated_supply_mcm_year") or demand)
     deficit = max(0.0, demand - supply)
     deficit_pct = (deficit / demand * 100.0) if demand else 0.0
 
@@ -121,6 +108,9 @@ def baseline_conditions_for(gov: dict[str, Any]) -> dict[str, Any]:
         "depends_on_tigris": depends_tigris,
         "depends_on_euphrates": depends_euphrates,
         "depends_on_iran": iran_dependent,
+        "external_dependency_score": external_dependency_score(
+            region, depends_tigris, depends_euphrates, iran_dependent
+        ),
         # v2 schema additions
         "temperature_c": _REGION_TEMP_C.get(region, 25.0) + 1.0,  # season-2 delta
         "salinity_pressure": _SALINITY_BASE.get(str(gov.get("salinity_risk", "low")), 20.0),

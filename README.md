@@ -100,26 +100,28 @@ backend with `uvicorn main:app --host 0.0.0.0`. Do this only on a network you tr
 The risk model was tested on 12 groups of simulated scenarios it hadn't seen, 600
 in each. "Balanced" accuracy counts every risk level equally.
 
-| Test group | Accuracy | Balanced accuracy | Simple rule |
-|---|---:|---:|---:|
-| Normal conditions | 98.3% | 93.7% | 32.2% |
-| Extreme drought | 99.0% | 96.2% | 80.2% |
-| Low dam storage | 96.2% | 91.0% | 73.3% |
-| Salinity in the south | 95.5% | 91.8% | 71.8% |
-| Unseen combined crisis | 99.5% | 74.9% | 99.3% |
+| Test group | Already *danger* | Accuracy | Balanced accuracy | Simple rule |
+|---|---:|---:|---:|---:|
+| Normal conditions | 38% | 98.3% | 98.2% | 42.5% |
+| Close to a cut-off | 57% | 98.7% | 98.4% | 30.2% |
+| Sudden upstream cut | 87% | 99.5% | 99.3% | 53.5% |
+| Low dam storage | 89% | 99.2% | 92.1% | 48.5% |
+| Extreme drought | 98% | 99.7% | 92.9% | 70.0% |
 
-*Accuracy of the model, and of the simple rule it is compared with.*
+*Accuracy of the model, and of the simple rule it is compared with. The rule's own
+cut-offs were not re-tuned, so it is a weak comparison.*
 
 These numbers show how well the model copies the simulation. **They don't show how
-well it predicts real conditions.** The last row is a weak spot: in extreme
-combined crises it barely beats the simple rule. See the
-[full report](nahrain-backend/ml/trained_models/holdout_report.json) and the
-[model cards](nahrain-backend/ml/trained_models/model_cards).
+well it predicts real conditions.** In the harshest groups nearly every scenario is
+*danger*, so a high score there is easy to get. The first two rows are the most
+useful. See the [full report](nahrain-backend/ml/trained_models/holdout_report.json)
+and the [model cards](nahrain-backend/ml/trained_models/model_cards).
 
-**Known issue:** for current conditions, the model is more optimistic than the
-project's own data. It rates 11 of the 18 governorates at a lower risk, including
-Basra (*danger* in the data, *warning* from the model) and Diyala (*danger* and
-*safe*).
+**Today's ratings:** for current conditions, the simulation and the model give all
+18 governorates the same risk level as the project's data. That is by design: the
+simulation starts from each governorate's recorded supply and demand, and the
+cut-offs were set to match those ratings. The ratings are the project's own
+estimates, so this is a consistency check, not proof of accuracy.
 
 ## Where the data comes from
 

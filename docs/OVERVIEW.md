@@ -233,7 +233,7 @@ generated ground truth. Every response carries `validated_on_real_world_data: fa
 
 | # | Model | Purpose | Output | Endpoint |
 |---|-------|---------|--------|----------|
-| 1 | **Risk classifier** (XGBoost + isotonic calibration) | Discrete water-risk tier from 32-feature scenario vector | `safe / warning / danger` + calibrated probs (test acc 97.4%, ECE 0.0045) | `GET /api/predict/risk/{gov}` |
+| 1 | **Risk classifier** (XGBoost + isotonic calibration) | Discrete water-risk tier from 32-feature scenario vector | `safe / warning / danger` + calibrated probs (test acc 98.7%, balanced 98.0%, ECE 0.0047) | `GET /api/predict/risk/{gov}` |
 | 2 | **Deficit pct 30d regressor** | 30-day deficit % point estimate | float + 80/90% conformal PI | bundled into risk response |
 | 3 | **Deficit pct 90d regressor** | 90-day deficit % point estimate | float + conformal PI | bundled |
 | 4 | **Unmet demand MCM regressor** | Absolute unmet demand in MCM | float + conformal PI | bundled |
@@ -502,7 +502,7 @@ All 11 screens (registered in [App.js](../mobile/App.js)):
 | **HomeScreen** ([screens/HomeScreen.js](../mobile/src/screens/HomeScreen.js)) | 449 | Dashboard. 4 hero KPIs (total BCM, flow, dam fill, governorates in danger) with sparklines, a 12-pt forecast curve driven by the worst top-risk's deficit %, the 18-cell risk bar, top-3 risks, top recommendation, bottom nav |
 | **MapScreen** ([screens/MapScreen.js](../mobile/src/screens/MapScreen.js)) | 360 | Iraq map colored by per-gov risk tier, weather overlay, tap a governorate → opens the detail modal |
 | **GovernorateScreen** ([screens/GovernorateScreen.js](../mobile/src/screens/GovernorateScreen.js)) | 83 | Hosts `GovDetailBody`; deep-link from the map or alerts |
-| **SimulationScreen** ([screens/SimulationScreen.js](../mobile/src/screens/SimulationScreen.js)) | 783 | Live what-if sandbox. Sliders for the 7 levers (`turkey_reduction`, `iran_reduction`, `rainfall_change`, `demand_change`, `quality_change`, `dam_fill_initial`, `season`), preset chips, "use real weather" toggle. WebSocket pushes a fresh result on every slider release. |
+| **SimulationScreen** ([screens/SimulationScreen.js](../mobile/src/screens/SimulationScreen.js)) | 783 | Live what-if sandbox. Sliders for the 7 levers (`turkey_reduction`, `iran_reduction`, `rainfall_change`, `demand_change`, `quality_change`, `dam_fill_initial`, `season`), preset chips. The sliders start at today's conditions. WebSocket pushes a fresh result on every slider release. |
 | **ResultsScreen** ([screens/ResultsScreen.js](../mobile/src/screens/ResultsScreen.js)) | 356 | Detailed breakdown of the most recent simulation: governorate cards, dam states, river flows, consequence narrative + timeline |
 | **ForecastScreen** ([screens/ForecastScreen.js](../mobile/src/screens/ForecastScreen.js)) | 454 | Prophet flow forecasts (Tigris / Euphrates), 30–180 day horizons, drought forecast, days-to-risk per governorate |
 | **DamsScreen** ([screens/DamsScreen.js](../mobile/src/screens/DamsScreen.js)) | 185 | All 11 dams, fill % bars, river/governorate they belong to |
@@ -647,9 +647,9 @@ through both the API and the **CredibilityScreen** in the app:
   simulator's own approximations propagate into every model.
 - **The classifier is trained on a composite criticality_score**, not on
   the original `classify_risk` thresholds. On normal/baseline holdouts
-  it dramatically out-performs the heuristic baseline (97% vs 32%); on
-  some imbalanced stress holdouts (e.g. `stress_unseen_combined_crisis`)
-  the balanced accuracy degrades — those are flagged in the model cards.
+  it dramatically out-performs the heuristic baseline (98% vs 43%).
+  The harsh stress holdouts are almost all `danger`, so high scores there say
+  little. Class counts are in the holdout report.
 - **Snapshot-only predictions.** No temporal modelling beyond the
   `season` feature for the v2 models. Prophet handles the time-series
   case for Tigris / Euphrates only.

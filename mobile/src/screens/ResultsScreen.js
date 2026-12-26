@@ -7,6 +7,7 @@
 // /api/predict/risk/all so the screen never goes blank.
 
 import React from 'react';
+import { RISK_DANGER, RISK_WARNING } from '../config/risk';
 import { View, ScrollView, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import T from '../components/T';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -119,8 +120,8 @@ export default function ResultsScreen() {
   }, [data]);
 
   const labelForRisk = (c) => {
-    if (c >= 0.62) return { tone: 'danger', label: 'حرج' };
-    if (c >= 0.35) return { tone: 'warn', label: 'تحذير' };
+    if (c >= RISK_DANGER) return { tone: 'danger', label: 'حرج' };
+    if (c >= RISK_WARNING) return { tone: 'warn', label: 'تحذير' };
     return { tone: 'safe', label: 'آمن' };
   };
 

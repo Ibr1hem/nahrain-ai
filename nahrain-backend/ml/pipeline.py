@@ -10,7 +10,7 @@ from typing import Any, Iterable, Sequence
 import numpy as np
 import pandas as pd
 
-MODEL_VERSION = "2.0.0"
+MODEL_VERSION = "2.1.0"
 TRAINING_DATA_TYPE = "synthetic_scenarios"
 GROUND_TRUTH_SOURCE = "water_balance_simulation"
 SCENARIO_SCOPE = "synthetic_digital_twin"

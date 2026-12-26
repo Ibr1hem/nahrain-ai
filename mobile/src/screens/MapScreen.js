@@ -1,4 +1,5 @@
 import React from 'react';
+import { RISK_CRITICAL, RISK_DANGER, RISK_WARNING } from '../config/risk';
 import { View, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import T from '../components/T';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,9 +27,9 @@ function backendToUiRisk(status, deficitPct = 0) {
 // same vocab so the map keeps its single color legend.
 function criticalityToUiRisk(c) {
   if (c == null) return 'safe';
-  if (c >= 0.75) return 'critical';
-  if (c >= 0.55) return 'high';
-  if (c >= 0.32) return 'medium';
+  if (c >= RISK_CRITICAL) return 'critical';
+  if (c >= RISK_DANGER) return 'high';
+  if (c >= RISK_WARNING) return 'medium';
   return 'safe';
 }
 

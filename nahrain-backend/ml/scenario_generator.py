@@ -65,6 +65,7 @@ class GovernorateProfile:
     gov_id: str
     region: str  # upstream | midstream | downstream | delta
     base_demand_mcm: float
+    base_supply_mcm: float
     base_quality: int
     salinity_risk: str  # low | medium | high | critical
     iran_dependent: bool
@@ -92,6 +93,9 @@ def load_governorate_profiles(path: Path | None = None) -> list[GovernorateProfi
                 gov_id=g["id"],
                 region=_normalize_region(g.get("upstream_downstream", "midstream")),
                 base_demand_mcm=float(g.get("estimated_demand_mcm_year", 1200)),
+                base_supply_mcm=float(
+                    g.get("estimated_supply_mcm_year", g.get("estimated_demand_mcm_year", 1200))
+                ),
                 base_quality=int(g.get("water_quality_index_0_100", 60)),
                 salinity_risk=str(g.get("salinity_risk", "low")),
                 iran_dependent=g["id"] in {"diyala", "wasit", "maysan", "basra"},
@@ -109,6 +113,48 @@ _SEASON_TEMP_DELTA = {1: -6.0, 2: 1.0, 3: 12.0, 4: 3.0}
 _SEASON_RAIN_FACTOR = {1: 1.6, 2: 1.0, 3: 0.05, 4: 0.5}
 _SEASON_DEMAND_FACTOR = {1: 0.75, 2: 1.0, 3: 1.55, 4: 1.05}
 _SALINITY_BASE = {"low": 10.0, "medium": 30.0, "high": 55.0, "critical": 80.0}
+
+
+# Calm present-day conditions, matching services.baseline_conditions.
+_REFERENCE_DAM_FILL = {"upstream": 75.0, "midstream": 70.0, "downstream": 60.0, "delta": 55.0}
+_REFERENCE_TURKEY_CUT = 7.0
+_REFERENCE_IRAN_CUT = 5.0
+
+
+def _supply_factor(
+    profile: GovernorateProfile,
+    tigris_share: float,
+    euphrates_share: float,
+    iran_cut: float,
+    dam_fill: float,
+    rain_share: float,
+) -> float:
+    """Relative supply from rivers, dams and rain (unitless)."""
+    river = 0.0
+    if profile.depends_tigris:
+        river += 0.5 * tigris_share
+    if profile.depends_euphrates:
+        river += 0.5 * euphrates_share
+    if not (profile.depends_tigris or profile.depends_euphrates):
+        river += 0.5  # groundwater / tributaries baseline
+    iran_term = 1 - (iran_cut / 100.0) if profile.iran_dependent else 1.0
+    return river * iran_term + 0.20 * (dam_fill / 100.0) + 0.10 * rain_share
+
+
+def reference_supply_factor(profile: GovernorateProfile) -> float:
+    """Supply factor under calm present-day conditions.
+
+    Dividing by this makes calm conditions reproduce each governorate's
+    recorded supply, so scenarios are changes from today's estimate.
+    """
+    return _supply_factor(
+        profile,
+        tigris_share=1 - _REFERENCE_TURKEY_CUT / 100.0,
+        euphrates_share=1 - _REFERENCE_TURKEY_CUT / 110.0,
+        iran_cut=_REFERENCE_IRAN_CUT,
+        dam_fill=_REFERENCE_DAM_FILL[profile.region],
+        rain_share=1.0,
+    )
 
 
 def _draw_scenario(
@@ -160,10 +206,10 @@ def _draw_scenario(
         # Mild-to-moderate stressors aimed at the safe<->warning<->danger
         # transition. Post-filtered downstream by `generate_boundary_scenarios`
         # to retain only those whose simulated criticality lands near a bin.
-        turkey_cut = rng.uniform(10, 40)
-        iran_cut = rng.uniform(5, 30) if profile.iran_dependent else rng.uniform(0, 12)
-        rain_mult = rng.uniform(0.45, 0.95)
-        dam_fill = rng.uniform(30, 65)
+        turkey_cut = rng.uniform(0, 25)
+        iran_cut = rng.uniform(0, 15) if profile.iran_dependent else rng.uniform(0, 8)
+        rain_mult = rng.uniform(0.7, 1.1)
+        dam_fill = rng.uniform(40, 80)
     # --- stress-test only (never appear in training mix) ---------------
     elif scenario_type == "stress_unseen_combined_crisis":
         turkey_cut = rng.uniform(55, 90)
@@ -252,21 +298,20 @@ def _draw_scenario(
         * rng.normal(1.0, 0.05)
     )
     # Supply is a soft function of the relevant rivers, dam storage, and rainfall.
-    river_supply = 0.0
-    if profile.depends_tigris:
-        river_supply += 0.5 * (tigris_flow / BASE_TIGRIS_FLOW_M3S)
-    if profile.depends_euphrates:
-        river_supply += 0.5 * (euphrates_flow / BASE_EUPHRATES_FLOW_M3S)
-    if not (profile.depends_tigris or profile.depends_euphrates):
-        river_supply += 0.5  # groundwater / tributaries baseline
-    iran_term = 1 - (iran_cut / 100.0) if profile.iran_dependent else 1.0
-    supply_factor = (
-        river_supply * iran_term
-        + 0.20 * (dam_fill / 100.0)
-        + 0.10 * (rainfall_mm / max(1.0, base_mm))
+    supply_factor = _supply_factor(
+        profile,
+        tigris_share=tigris_flow / BASE_TIGRIS_FLOW_M3S,
+        euphrates_share=euphrates_flow / BASE_EUPHRATES_FLOW_M3S,
+        iran_cut=iran_cut,
+        dam_fill=dam_fill,
+        rain_share=rainfall_mm / max(1.0, base_mm),
     )
     supply_factor = float(np.clip(supply_factor + rng.normal(0, 0.04), 0.15, 1.4))
-    supply_mcm = demand_mcm * supply_factor * 0.95
+    # Anchored to the governorate's recorded supply/demand balance.
+    recorded_balance = profile.base_supply_mcm / max(1.0, profile.base_demand_mcm)
+    supply_mcm = (
+        demand_mcm * recorded_balance * supply_factor / reference_supply_factor(profile)
+    )
 
     # --- quality & salinity --------------------------------------------
     flow_strain = (turkey_cut + (iran_cut if profile.iran_dependent else 0)) / 100.0

@@ -1,181 +1,181 @@
 {
   "model_name": "nahrain_action_recommender",
-  "model_version": "2.0.0",
+  "model_version": "2.1.0",
   "training_data_type": "synthetic_scenarios",
   "ground_truth_source": "simulate_scenario delta (baseline vs action-applied scenario)",
   "validated_on_real_world_data": false,
   "validation_method": "scenario_holdout",
   "scenario_scope": "synthetic_digital_twin",
-  "generated_at": "2026-12-26T16:34:24",
+  "generated_at": "2026-12-26T17:51:57",
   "purpose": "Rank mitigation actions by predicted criticality_score reduction.",
   "intended_use": "What-if recommendation surface for the operator UI.",
-  "trained_on": "2026-12-26T16:34:08",
+  "trained_on": "2026-12-26T17:51:45",
   "training_samples": 200000,
   "performance": {
     "train": {
-      "mae": 0.002364246758911086,
-      "rmse": 0.0038639294376769163,
-      "r2": 0.9914813442126464
+      "mae": 0.0032104897110626983,
+      "rmse": 0.00583279248819145,
+      "r2": 0.993075218685203
     },
     "val": {
-      "mae": 0.00243082152007879,
-      "rmse": 0.004031172631621793,
-      "r2": 0.9907412361935382
+      "mae": 0.003281953700047154,
+      "rmse": 0.00604286962160898,
+      "r2": 0.9926416917857244
     },
     "test": {
-      "mae": 0.0024391658920575408,
-      "rmse": 0.004060362652254376,
-      "r2": 0.9906697594587645
+      "mae": 0.0032920003325261882,
+      "rmse": 0.006100344906186346,
+      "r2": 0.9923861768421829
     },
     "cross_validation": {
-      "cv_rmse_mean": 0.005616164551033314,
-      "cv_rmse_std": 0.00016137324907549425,
-      "cv_mae_mean": 0.003474657018896409,
-      "cv_mae_std": 7.521047616239652e-05
+      "cv_rmse_mean": 0.008504289943768242,
+      "cv_rmse_std": 0.00010381359047408735,
+      "cv_mae_mean": 0.004713306179872767,
+      "cv_mae_std": 9.578327842213101e-05
     },
     "scenario_holdouts": {
       "boundary": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.9733333333333333,
-        "top1_mean_realized_improvement": 0.14302499999999999,
-        "top1_mean_optimal_improvement": 0.14307599999999998,
-        "top1_regret": 5.099999999999883e-05,
+        "topk_overlap_mean": 0.8433333333333333,
+        "top1_mean_realized_improvement": 0.16071800000000003,
+        "top1_mean_optimal_improvement": 0.16091000000000005,
+        "top1_regret": 0.0001920000000000001,
         "regression": {
-          "mae": 0.002762655917343938,
-          "rmse": 0.003845973926032797,
-          "r2": 0.9925725153408606
+          "mae": 0.004097493591597115,
+          "rmse": 0.006984388302088195,
+          "r2": 0.9916269227689936
         }
       },
       "combined_crisis": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.7133333333333334,
-        "top1_mean_realized_improvement": 0.038607999999999996,
-        "top1_mean_optimal_improvement": 0.038615,
-        "top1_regret": 7.0000000000003396e-06,
+        "topk_overlap_mean": 0.6966666666666669,
+        "top1_mean_realized_improvement": 0.052126,
+        "top1_mean_optimal_improvement": 0.052171,
+        "top1_regret": 4.500000000000059e-05,
         "regression": {
-          "mae": 0.0013920761435389855,
-          "rmse": 0.0031963100785450485,
-          "r2": 0.9835111306904332
+          "mae": 0.0017282205848611447,
+          "rmse": 0.0039892709583077834,
+          "r2": 0.9933896888220152
         }
       },
       "extreme_drought": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.7999999999999998,
-        "top1_mean_realized_improvement": 0.047728999999999994,
-        "top1_mean_optimal_improvement": 0.047916999999999994,
-        "top1_regret": 0.00018799999999999928,
+        "topk_overlap_mean": 0.7133333333333334,
+        "top1_mean_realized_improvement": 0.06630299999999999,
+        "top1_mean_optimal_improvement": 0.06655399999999999,
+        "top1_regret": 0.00025099999999999873,
         "regression": {
-          "mae": 0.0016851507778140825,
-          "rmse": 0.003227269876743303,
-          "r2": 0.9867419772184354
+          "mae": 0.0018976888301218047,
+          "rmse": 0.003742229824636612,
+          "r2": 0.995389324718663
         }
       },
       "low_dam_storage": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.8633333333333333,
-        "top1_mean_realized_improvement": 0.126622,
-        "top1_mean_optimal_improvement": 0.12688,
-        "top1_regret": 0.0002579999999999999,
+        "topk_overlap_mean": 0.8566666666666667,
+        "top1_mean_realized_improvement": 0.19749100000000003,
+        "top1_mean_optimal_improvement": 0.198071,
+        "top1_regret": 0.0005799999999999986,
         "regression": {
-          "mae": 0.004114319907723452,
-          "rmse": 0.006445619163312343,
-          "r2": 0.9780208415061054
+          "mae": 0.005345100583475642,
+          "rmse": 0.008998279162098699,
+          "r2": 0.9902378845399252
         }
       },
       "normal": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.9766666666666666,
-        "top1_mean_realized_improvement": 0.147475,
-        "top1_mean_optimal_improvement": 0.14765799999999998,
-        "top1_regret": 0.00018300000000000038,
+        "topk_overlap_mean": 0.7333333333333334,
+        "top1_mean_realized_improvement": 0.159596,
+        "top1_mean_optimal_improvement": 0.159596,
+        "top1_regret": 0.0,
         "regression": {
-          "mae": 0.002076438771249559,
-          "rmse": 0.0032044761674407153,
-          "r2": 0.9953823137184361
+          "mae": 0.00381003773982272,
+          "rmse": 0.007024484292815539,
+          "r2": 0.9921411534054879
         }
       },
       "southern_salinity": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.9333333333333335,
-        "top1_mean_realized_improvement": 0.13108599999999998,
-        "top1_mean_optimal_improvement": 0.13111699999999998,
-        "top1_regret": 3.099999999999991e-05,
+        "topk_overlap_mean": 0.8033333333333335,
+        "top1_mean_realized_improvement": 0.14798999999999998,
+        "top1_mean_optimal_improvement": 0.148444,
+        "top1_regret": 0.0004539999999999992,
         "regression": {
-          "mae": 0.002942728215584945,
-          "rmse": 0.004199190147737049,
-          "r2": 0.9902753403429284
+          "mae": 0.004910030425247499,
+          "rmse": 0.008455379902619953,
+          "r2": 0.9847647379391246
         }
       },
       "stress_extreme_low_rain_high_demand": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.83,
-        "top1_mean_realized_improvement": 0.070422,
-        "top1_mean_optimal_improvement": 0.071527,
-        "top1_regret": 0.0011050000000000005,
+        "topk_overlap_mean": 0.7566666666666668,
+        "top1_mean_realized_improvement": 0.085435,
+        "top1_mean_optimal_improvement": 0.08752599999999999,
+        "top1_regret": 0.002091000000000003,
         "regression": {
-          "mae": 0.003934398467943272,
-          "rmse": 0.0062990478528852974,
-          "r2": 0.9544458183064898
+          "mae": 0.004394773250720771,
+          "rmse": 0.00901688552939839,
+          "r2": 0.9714250633778784
         }
       },
       "stress_high_demand_low_dam": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.84,
-        "top1_mean_realized_improvement": 0.08480499999999999,
-        "top1_mean_optimal_improvement": 0.08544399999999999,
-        "top1_regret": 0.0006390000000000007,
+        "topk_overlap_mean": 0.7766666666666667,
+        "top1_mean_realized_improvement": 0.119646,
+        "top1_mean_optimal_improvement": 0.12019400000000001,
+        "top1_regret": 0.000547999999999999,
         "regression": {
-          "mae": 0.005075200113726944,
-          "rmse": 0.00820593901525951,
-          "r2": 0.9499674370070302
+          "mae": 0.004186692217552887,
+          "rmse": 0.007943237919299708,
+          "r2": 0.9883067255031616
         }
       },
       "stress_high_salinity_low_flow": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.8333333333333333,
-        "top1_mean_realized_improvement": 0.05506800000000001,
-        "top1_mean_optimal_improvement": 0.05569400000000001,
-        "top1_regret": 0.000626000000000001,
+        "topk_overlap_mean": 0.7333333333333334,
+        "top1_mean_realized_improvement": 0.059995,
+        "top1_mean_optimal_improvement": 0.060628,
+        "top1_regret": 0.0006329999999999994,
         "regression": {
-          "mae": 0.0023684964983471052,
-          "rmse": 0.00425036850341315,
-          "r2": 0.9772168143633161
+          "mae": 0.002006077279058868,
+          "rmse": 0.004237483095724548,
+          "r2": 0.9916355348759934
         }
       },
       "stress_sudden_upstream_shock": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.82,
-        "top1_mean_realized_improvement": 0.06674499999999998,
-        "top1_mean_optimal_improvement": 0.06918299999999998,
-        "top1_regret": 0.002438,
+        "topk_overlap_mean": 0.7833333333333334,
+        "top1_mean_realized_improvement": 0.06335799999999998,
+        "top1_mean_optimal_improvement": 0.064557,
+        "top1_regret": 0.0011989999999999978,
         "regression": {
-          "mae": 0.002745290032520517,
-          "rmse": 0.004946334070051536,
-          "r2": 0.9789565905369015
+          "mae": 0.002896734925443492,
+          "rmse": 0.005423750883668059,
+          "r2": 0.9892992889814136
         }
       },
       "stress_unseen_combined_crisis": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.6933333333333332,
-        "top1_mean_realized_improvement": 0.044080999999999995,
-        "top1_mean_optimal_improvement": 0.04465299999999999,
-        "top1_regret": 0.0005720000000000002,
+        "topk_overlap_mean": 0.7166666666666669,
+        "top1_mean_realized_improvement": 0.085016,
+        "top1_mean_optimal_improvement": 0.08573800000000001,
+        "top1_regret": 0.0007219999999999993,
         "regression": {
-          "mae": 0.0017884678210485097,
-          "rmse": 0.003933710370148569,
-          "r2": 0.9781437781429533
+          "mae": 0.00298003995737601,
+          "rmse": 0.006332690220735465,
+          "r2": 0.9907837774713428
         }
       },
       "upstream_shock": {
         "n_scenarios_evaluated": 100,
-        "topk_overlap_mean": 0.9166666666666665,
-        "top1_mean_realized_improvement": 0.081018,
-        "top1_mean_optimal_improvement": 0.08153300000000002,
-        "top1_regret": 0.0005149999999999977,
+        "topk_overlap_mean": 0.7700000000000001,
+        "top1_mean_realized_improvement": 0.08334700000000002,
+        "top1_mean_optimal_improvement": 0.08376100000000002,
+        "top1_regret": 0.0004139999999999995,
         "regression": {
-          "mae": 0.0026780605465131445,
-          "rmse": 0.004554482150774609,
-          "r2": 0.983461551043866
+          "mae": 0.002876252120369817,
+          "rmse": 0.005250943009902326,
+          "r2": 0.9901906538986052
         }
       }
     }

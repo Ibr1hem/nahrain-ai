@@ -39,6 +39,7 @@ from ml.targets import (
     DROUGHT_LEVEL_LABELS,
     SALINITY_RISK_LABELS,
 )
+from services.baseline_conditions import external_dependency_score
 from services.water_balance import (
     RISK_BIN_DANGER,
     RISK_BIN_WARNING,
@@ -81,7 +82,7 @@ def _conditions_to_scenario(gov_id: str, conditions: dict[str, Any]) -> dict[str
     depends_iran = bool(conditions.get("depends_on_iran", False))
     ext_dep = float(conditions.get(
         "external_dependency_score",
-        min(1.2, 0.45 * depends_tigris + 0.35 * depends_euph + 0.35 * depends_iran + {"upstream": -0.1, "midstream": 0.0, "downstream": 0.15, "delta": 0.25}[region]),
+        external_dependency_score(region, depends_tigris, depends_euph, depends_iran),
     ))
 
     return {
