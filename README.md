@@ -61,7 +61,8 @@ You need Python 3.12 and Node.js 22. On a Mac, also run `brew install libomp`.
 **1. Start the backend**
 
 ```bash
-cd nahrain-backend
+git clone https://github.com/Ibr1hem/nahrain-ai.git
+cd nahrain-ai/nahrain-backend
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -71,7 +72,7 @@ uvicorn main:app
 
 The API and its documentation are now at http://localhost:8000/docs.
 
-**2. Start the app** in a second terminal
+**2. Start the app** in a second terminal, from the `nahrain-ai` folder
 
 ```bash
 cd mobile
